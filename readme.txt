@@ -1,10 +1,10 @@
-=== Datalayer for Ecommerce FREE Array é Vida ===
+=== Datalayer for WooCommerce FREE ===
 Contributors: arrayevida, heitor_tito
 Donate link: https://arrayevida.com.br
 Tags: datalayer, gtm tag manager, analytics, ua, ga4, universal analytics
 Requires at least: 5.2.0
 Tested up to: 6.0.0
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
