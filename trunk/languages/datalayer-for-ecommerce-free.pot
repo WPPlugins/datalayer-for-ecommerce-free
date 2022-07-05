@@ -1,0 +1,96 @@
+# Copyright (C) 2022 Array é Vida
+# This file is distributed under the same license as the Datalayer for WooCommerce FREE plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Datalayer for WooCommerce FREE 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/datalayer-for-ecommerce-free\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2022-07-05T18:59:31-03:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.4.0\n"
+"X-Domain: datalayer-for-ecommerce-free\n"
+
+#. Plugin Name of the plugin
+msgid "Datalayer for WooCommerce FREE"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://wordpress.org/plugins/datalayer-for-ecommerce-free/"
+msgstr ""
+
+#. Description of the plugin
+msgid "DataLayer is an object that makes available in real time the information that is executed by users while browsing the WooCommerce Store."
+msgstr ""
+
+#. Author of the plugin
+msgid "Array é Vida"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://arrayevida.com.br/"
+msgstr ""
+
+#: src/AdminPage.php:68
+#: src/AdminPage.php:69
+#: views/html-admin-page.php:35
+msgid "DataLayer for WooCommerce FREE"
+msgstr ""
+
+#: src/AdminPage.php:103
+msgid "DataLayer for WooCommerce Enhanced Ecommerce"
+msgstr ""
+
+#: src/AdminPage.php:111
+msgid "DataLayer for WooCommerce Ecommerce GA4"
+msgstr ""
+
+#. translators: %1$s - %2$s: search term
+#: src/AdminPage.php:172
+msgid "Enable to use datalayer with %1$s and %2$s"
+msgstr ""
+
+#: src/AdminPage.php:176
+msgid "Enhanced Ecommerce (UA)"
+msgstr ""
+
+#: src/AdminPage.php:181
+msgid "GA4 with complement"
+msgstr ""
+
+#. translators: %1$s - %2$s: search term
+#: src/AdminPage.php:211
+msgid "Enable to use datalayer only with %1$s"
+msgstr ""
+
+#: src/AdminPage.php:215
+msgid "Ecommerce (GA4)"
+msgstr ""
+
+#. translators: %1$s: search term
+#: src/AdminPage.php:240
+msgid "Example: GTM-XXXXXX - %1$s"
+msgstr ""
+
+#: src/AdminPage.php:244
+msgid "Read more"
+msgstr ""
+
+#: views/html-admin-page.php:21
+msgid "About of Plugin:"
+msgstr ""
+
+#: views/html-admin-page.php:25
+msgid "RATE US"
+msgstr ""
+
+#: views/html-admin-page.php:45
+msgid "Extra Settings:"
+msgstr ""
+
+#: views/html-admin-page.php:48
+msgid "Download Import File GTM"
+msgstr ""
