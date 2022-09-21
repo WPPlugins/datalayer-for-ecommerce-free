@@ -3,8 +3,8 @@ Contributors: arrayevida, heitor_tito
 Donate link: https://arrayevida.com.br
 Tags: datalayer, gtm tag manager, analytics, ua, ga4, universal analytics
 Requires at least: 5.2.0
-Tested up to: 6.0.0
-Stable tag: 2.0.1
+Tested up to: 6.0.2
+Stable tag: 2.0.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -62,5 +62,9 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 3. Tags Google Analytics 4 imported
 
 == Changelog ==
+= 2.0.2 - 21/09/2022 =
+* Support: WP 6.0.2 WC 6.9.3
+* Fix: Multisite full support check WooCommerce Active
+
 = 2.0.0 - 22/06/2022 =
 * First Release

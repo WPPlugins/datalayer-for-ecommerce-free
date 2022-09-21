@@ -85,6 +85,12 @@ if ( ! class_exists( 'RenderDataLayerPro' ) ) :
 			if ( in_array( $plugin_path, wp_get_active_and_valid_plugins(), true ) ) {
 				return true;
 			}
+
+			$network_active_plugins = get_site_option('active_sitewide_plugins');
+			if ( ( ! empty($network_active_plugins) && array_key_exists('woocommerce/woocommerce.php', $network_active_plugins) ) ) {
+				return true;
+			}
+
 			return false;
 		}
 
