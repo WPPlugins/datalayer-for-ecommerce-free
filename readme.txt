@@ -1,10 +1,10 @@
 === Datalayer for WooCommerce FREE ===
-Contributors: arrayevida, heitor_tito
-Donate link: https://arrayevida.com.br
+Contributors: arraycodes, heitor_tito, arrayevida
+Donate link: https://array.codes
 Tags: datalayer, gtm tag manager, analytics, ua, ga4, universal analytics
 Requires at least: 5.2.0
-Tested up to: 6.0.2
-Stable tag: 2.0.2
+Tested up to: 6.1.1
+Stable tag: 2.4.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -62,6 +62,10 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 3. Tags Google Analytics 4 imported
 
 == Changelog ==
+= 2.4.0 - 29/03/2024 =
+* Support: Support -> WP 6.1.1 WC 7.5.1
+* Update: optimization and improvement of the code that triggers the events
+
 = 2.0.2 - 21/09/2022 =
 * Support: WP 6.0.2 WC 6.9.3
 * Fix: Multisite full support check WooCommerce Active
