@@ -114,6 +114,14 @@ if ( ! class_exists( 'AdminPage' ) ) :
 				'tracking_section_pro',
 				array( 'class' => '' )
 			);
+			add_settings_field(
+				'data_layer_google_tag_manager_show_user_info',
+				__( 'Show user info', 'datalayer-for-ecommerce-free' ),
+				array( $this, 'data_layer_google_tag_manager_show_user_info_callback_function' ),
+				'datalayer-for-ecommerce-free',
+				'tracking_section_pro',
+				array( 'class' => '' )
+			);
 
 			register_setting(
 				'datalayer-for-ecommerce-free',
@@ -138,6 +146,9 @@ if ( ! class_exists( 'AdminPage' ) ) :
 			}
 			if ( isset( $input['google_tag_manager'] ) ) {
 				$new_input['google_tag_manager'] = sanitize_text_field( $input['google_tag_manager'] );
+			}
+			if ( isset( $input['data_layer_google_tag_manager_show_user_info'] ) ) {
+				$new_input['data_layer_google_tag_manager_show_user_info'] = sanitize_text_field( $input['data_layer_google_tag_manager_show_user_info'] );
 			}
 			return $new_input;
 		}
@@ -243,6 +254,31 @@ if ( ! class_exists( 'AdminPage' ) ) :
 					'https://support.google.com/tagmanager/answer/6103696',
 					esc_html__( 'Read more', 'datalayer-for-ecommerce-free' )
 				)
+			);
+			printf(
+				'</p>'
+			);
+		}
+
+		/**
+		 * Data_layer_google_tag_manager_show_user_info_callback_function
+		 */
+		public function data_layer_google_tag_manager_show_user_info_callback_function() {
+			$items = array('Yes','No');
+			printf("<select id='data_layer_google_tag_manager_show_user_info' name='tracking_option_pro[data_layer_google_tag_manager_show_user_info]'>");
+			foreach ( $items as $item ) {
+				$selected = '';
+				if ( isset($this->options['data_layer_google_tag_manager_show_user_info']) ) :
+					$selected = ( $this->options['data_layer_google_tag_manager_show_user_info'] === $item ) ? 'selected="selected"' : '';
+				endif;
+				printf("<option value='%s' %s>%s</option>", esc_attr($item), esc_attr($selected), esc_attr($item));
+			}
+			printf('</select>');
+			printf(
+				'<p class="description">'
+			);
+			printf(
+				esc_html__('Select if user information show or not when logged.', 'datalayer-for-ecommerce-free')
 			);
 			printf(
 				'</p>'

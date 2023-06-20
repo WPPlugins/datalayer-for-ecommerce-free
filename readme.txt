@@ -3,8 +3,8 @@ Contributors: arraycodes, heitor_tito, arrayevida
 Donate link: https://array.codes
 Tags: datalayer, gtm tag manager, analytics, ua, ga4, universal analytics
 Requires at least: 5.2.0
-Tested up to: 6.1.1
-Stable tag: 2.4.0
+Tested up to: 6.2.2
+Stable tag: 2.7.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -17,7 +17,7 @@ With Datalayer for WooCommerce FREE enabled, you will have some actions availabl
 1. Product Detail Impressions
 2. Purchases
 
-<b>Need all available events and all tags (UA, GA4, Ads, Facebook and Pinterest)?</b>
+<b>Need all available events, all tags (UA, GA4, Ads, Facebook, Pinterest and TikTok), all features and support for all tools?</b>
 Get the PRO version from the Official WooCommerce Store: <a href="https://woocommerce.com/products/datalayer-for-woocommerce/" target="_blank">Datalayer for WooCommerce PRO</a>
 
 <b>Discover our demo store:</b>
@@ -34,6 +34,7 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 <b>Google Tag Manager ID</b> -> Enter the GTM-XXXXXX ID to activate the Google Tag Manager code snippet
 <b>DataLayer for WooCommerce Enhanced Ecommerce</b> -> Enable this option if you use <a href="https://developers.google.com/analytics/devguides/collection/ua/gtm/enhanced-ecommerce" target="_blank">Google Analytics UA</a> with <a href="https://support.google.com/analytics/answer/9744165" target="_blank">Google Analytics 4 (GA4) tags as a complement to UA</a>
 <b>DataLayer for WooCommerce Ecommerce GA4</b> -> Enable this option if you use only <a href="https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?client_type=gtm" target="_blank">Google Analytics 4 (GA4)</a>
+<b>Show user info</b> -> Select if user information show or not when logged
 
 = Import Google Tag Manager =
 
@@ -62,13 +63,18 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 3. Tags Google Analytics 4 imported
 
 == Changelog ==
-= 2.4.0 - 29/03/2024 =
+= 2.7.0 - 2023-06-21 =
+* New: Select if user information show or not when logged
+* New: Full Compatibility HPOS - High-Performance order storage (COT)
+* Support: Support -> WP 6.2.2 WC 7.8.0
+
+= 2.4.0 - 2023-03-29 =
 * Support: Support -> WP 6.1.1 WC 7.5.1
 * Update: optimization and improvement of the code that triggers the events
 
-= 2.0.2 - 21/09/2022 =
+= 2.0.2 - 2022-09-21 =
 * Support: WP 6.0.2 WC 6.9.3
 * Fix: Multisite full support check WooCommerce Active
 
-= 2.0.0 - 22/06/2022 =
+= 2.0.0 - 2022-06-22 =
 * First Release

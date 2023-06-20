@@ -31,32 +31,35 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 			$transaction_total    = $order->get_total();
 			$transaction_tax      = $order->get_total_tax();
 			$transaction_shipping = $order->get_shipping_total();
+			$transaction_id       = $order->get_order_number();
 
-			$email        = $order->get_billing_email();
-			$phone_number = $order->get_billing_phone();
-			$first_name   = $order->get_billing_first_name();
-			$last_name    = $order->get_billing_last_name();
-			$street       = $order->get_billing_address_1();
-			$city         = $order->get_billing_city();
-			$region       = $order->get_billing_state();
-			$postal_code  = $order->get_billing_postcode();
-			$country      = $order->get_billing_country();
+			$visitor_contact_info = array();
 
-			$transaction_id = $order->get_order_number();
+			if ( 'Yes' === RenderUser::show_user_info() ) {
+				$email        = $order->get_billing_email();
+				$phone_number = $order->get_billing_phone();
+				$first_name   = $order->get_billing_first_name();
+				$last_name    = $order->get_billing_last_name();
+				$street       = $order->get_billing_address_1();
+				$city         = $order->get_billing_city();
+				$region       = $order->get_billing_state();
+				$postal_code  = $order->get_billing_postcode();
+				$country      = $order->get_billing_country();
 
-			$visitor_contact_info = array(
-				'email' => $email,
-				'phone_number' => $phone_number,
-				'address' => array(
-					'first_name' => $first_name,
-					'last_name' => $last_name,
-					'street' => $street,
-					'city' => $city,
-					'region' => $region,
-					'postal_code' => $postal_code,
-					'country' => $country
-				)
-			);
+				$visitor_contact_info = array(
+					'email' => $email,
+					'phone_number' => $phone_number,
+					'address' => array(
+						'first_name' => $first_name,
+						'last_name' => $last_name,
+						'street' => $street,
+						'city' => $city,
+						'region' => $region,
+						'postal_code' => $postal_code,
+						'country' => $country
+					)
+				);
+			}
 
 			$status = $order->get_status();
 
@@ -68,60 +71,12 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 				}
 			}
 
-			$event_id                    = DataLayer::generate_event_id_datalayer();
-			$data_layer_ua               = DataLayer::is_data_layer_ua();
-			$data_layer_ga4              = DataLayer::is_data_layer_ga4();
-			$currency_code               = get_option( 'woocommerce_currency' );
-			$product_data                = array();
+			$event_id       = DataLayer::generate_event_id_datalayer();
+			$data_layer_ua  = DataLayer::is_data_layer_ua();
+			$data_layer_ga4 = DataLayer::is_data_layer_ga4();
+			$currency_code  = get_option( 'woocommerce_currency' );
 
-			foreach ( $order->get_items() as $item ) {
-
-				$variant = '';
-				if ( $item->get_variation_id() !== '0' ) {
-					$product_variable = new \WC_Product_Variation($item->get_variation_id());
-					$variations_data  = $product_variable->get_attributes();
-					if ( is_array($variations_data) && ! empty($variations_data) ) {
-						foreach ( $variations_data as $variation_data ) {
-							if ( end($variations_data) === $variation_data ) {
-								$variant .= $variation_data;
-							} else {
-								$variant .= $variation_data . ',';
-							}
-						}
-					}
-				}
-				$sku   = $item->get_product_id();
-				$price = $order->get_item_total($item);
-
-				$product_categories = get_the_terms($sku, 'product_cat');
-				if ( ( is_array($product_categories) ) && ( count($product_categories) > 0 ) ) {
-					$product_cat = array_pop($product_categories);
-					$product_cat = $product_cat->name;
-				} else {
-					$product_cat = '';
-				}
-
-				if ( $data_layer_ua ) {
-					$product_data[] = array(
-						'name'     => $item['name'],
-						'id'       => $sku,
-						'price'    => (float) $price,
-						'category' => $product_cat,
-						'variant' => $variant,
-						'quantity' => $item['qty'],
-					);
-				}
-				if ( $data_layer_ga4 ) {
-					$product_data[] = array(
-						'item_name'     => $item['name'],
-						'item_id'       => $sku,
-						'price'         => (float) $price,
-						'item_category' => $product_cat,
-						'item_variant'   => $variant,
-						'quantity'      => (float) $item['qty'],
-					);
-				}
-			}
+			$items = self::prepare_order_items( $order, $data_layer_ua, $data_layer_ga4);
 
 			if ( $data_layer_ua ) {
 				$data_layer = array(
@@ -137,7 +92,7 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 								'shipping'    => $transaction_shipping,
 								'coupon'      => $coupon,
 							),
-							'products'    => $product_data,
+							'products'    => $items,
 							'status'      => $status,
 						),
 					),
@@ -156,15 +111,89 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 						'tax'            => (float) $transaction_tax,
 						'shipping'       => (float) $transaction_shipping,
 						'coupon'         => $coupon,
-						'items'          => $product_data,
+						'items'          => $items,
 						'status'         => $status,
 					),
 					'visitorContactInfo' => $visitor_contact_info,
 				);
 			}
 
-			DataLayer::push_to_data_layer_sleep( $data_layer );
+			if ( $data_layer_ua ) {
+				DataLayer::push_to_data_layer( $data_layer );
+			}
+			if ( $data_layer_ga4 ) {
+				DataLayer::push_to_data_layer_sleep( $data_layer );
+			}
 
+		}
+
+		/**
+		 * Prepare order items
+		 *
+		 * @param object  $products          Receive products objects.
+		 * @param boolean $data_layer_ua     Receive datalayer if ua variable.
+		 * @param boolean $data_layer_ga4    Receive datalayer if ga4 variable.
+		 * @name 'prepare_order_items'
+		 */
+		public static function prepare_order_items( $products, $data_layer_ua, $data_layer_ga4 ) {
+
+			$product_data                = array();
+			$count                       = 0;
+
+			foreach ( $products->get_items() as $item ) {
+
+				$variant = '';
+				if ( $item->get_variation_id() !== '0' ) {
+					$product_variable = new \WC_Product_Variation($item->get_variation_id());
+					$variations_data  = $product_variable->get_attributes();
+					if ( is_array($variations_data) && ! empty($variations_data) ) {
+						foreach ( $variations_data as $variation_data ) {
+							if ( end($variations_data) === $variation_data ) {
+								$variant .= $variation_data;
+							} else {
+								$variant .= $variation_data . ',';
+							}
+						}
+					}
+				}
+
+				$price = $products->get_item_total($item);
+
+				$sku = $item->get_product_id();
+
+				$product_categories = get_the_terms($sku, 'product_cat');
+				if ( ( is_array($product_categories) ) && ( count($product_categories) > 0 ) ) {
+					$product_cat = array_pop($product_categories);
+					$product_cat = $product_cat->name;
+				} else {
+					$product_cat = '';
+				}
+
+				if ( $data_layer_ua ) {
+					$product_data[$count] = array(
+						'name'     => $item['name'],
+						'id'       => $sku,
+						'price'    => (float) $price,
+						'category' => $product_cat,
+						'variant' => $variant,
+						'quantity' => (float) abs($item['qty']),
+					);
+				}
+				if ( $data_layer_ga4 ) {
+					$product_data[$count] = array(
+						'item_name'     => $item['name'],
+						'item_id'       => $sku,
+						'price'         => (float) $price,
+						'item_category' => $product_cat,
+						'item_variant'   => $variant,
+						'quantity'      => (float) abs($item['qty']),
+					);
+				}
+
+				$count++;
+			}
+
+			return $product_data;
 		}
 
 	}

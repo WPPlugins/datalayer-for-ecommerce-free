@@ -3,7 +3,7 @@
  * Init Init
  *
  * @version 1.0.1
- * @package 'datalayer-for-woocommerce'
+ * @package 'datalayer-for-ecommerce-free'
  */
 
 namespace DatalayerForWoocommerceFree;
@@ -58,6 +58,7 @@ if ( ! class_exists( 'Init' ) ) :
 		 */
 		public function register_hooks() {
 			add_action( 'init', array( $this, 'load_plugin_textdomain' ) );
+			add_action( 'before_woocommerce_init', array( $this, 'declare_compatibility_hpos') );
 		}
 
 		/**
@@ -88,6 +89,15 @@ if ( ! class_exists( 'Init' ) ) :
 			if ( ! class_exists( 'RenderDataLayerPro' ) ) :
 				RenderDataLayerPro::instance();
 			endif;
+		}
+
+		/**
+		 * Declare_compatibility_hpos
+		 */
+		public function declare_compatibility_hpos() {
+			if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+				\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', 'datalayer-for-ecommerce-free/datalayer-for-ecommerce-free.php', true );
+			}
 		}
 	}
 endif;
