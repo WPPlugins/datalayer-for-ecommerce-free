@@ -37,15 +37,15 @@ if ( ! class_exists( 'RegisterTagManager' ) ) :
 		}
 
 		/**
-		 * Register Tag Manager
+		 * Return an instance of this class.
 		 *
-		 * @return RegisterTagManager|null
+		 * @return self::$instance
 		 */
 		public static function instance() {
-			if ( null === static::$instance ) {
-				static::$instance = new static();
+			if ( null === self::$instance ) {
+				self::$instance = new self();
 			}
-			return static::$instance;
+			return self::$instance;
 		}
 
 		/**
@@ -66,10 +66,10 @@ if ( ! class_exists( 'RegisterTagManager' ) ) :
 		 * @name 'hook_google_tag_manager_head'
 		 */
 		public function hook_google_tag_manager_head() {
-			$this->options = get_option( 'tracking_option_pro' );
-			if ( isset( $this->options['google_tag_manager'] ) && ! empty( $this->options['google_tag_manager'] ) ) {
-				if ( $this->options['google_tag_manager'] ) :
-					$google_tag_manager = $this->options['google_tag_manager'];
+			$this->options = get_option( 'options_tracking_option_free' );
+			if ( isset( $this->options['tracking_google_tag_manager'] ) && ! empty( $this->options['tracking_google_tag_manager'] ) ) {
+				if ( $this->options['tracking_google_tag_manager'] ) :
+					$google_tag_manager = $this->options['tracking_google_tag_manager'];
 					printf(
 						"<!-- Google Tag Manager -->
                 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -90,10 +90,10 @@ if ( ! class_exists( 'RegisterTagManager' ) ) :
 		 * @name 'hook_google_tag_manager_body'
 		 */
 		public function hook_google_tag_manager_body() {
-			$this->options = get_option( 'tracking_option_pro' );
-			if ( isset( $this->options['google_tag_manager'] ) && ! empty( $this->options['google_tag_manager'] ) ) {
-				if ( $this->options['google_tag_manager'] ) :
-					$google_tag_manager = $this->options['google_tag_manager'];
+			$this->options = get_option( 'options_tracking_option_free' );
+			if ( isset( $this->options['tracking_google_tag_manager'] ) && ! empty( $this->options['tracking_google_tag_manager'] ) ) {
+				if ( $this->options['tracking_google_tag_manager'] ) :
+					$google_tag_manager = $this->options['tracking_google_tag_manager'];
 					printf(
 						"<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src='https://www.googletagmanager.com/ns.html?id=%s' height='0' width='0' style='display:none;visibility:hidden'></iframe></noscript>

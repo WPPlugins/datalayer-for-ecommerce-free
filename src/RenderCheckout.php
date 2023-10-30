@@ -35,7 +35,7 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 
 			$visitor_contact_info = array();
 
-			if ( 'Yes' === RenderUser::show_user_info() ) {
+			if ( RenderUser::show_user_info() ) {
 				$email        = $order->get_billing_email();
 				$phone_number = $order->get_billing_phone();
 				$first_name   = $order->get_billing_first_name();
@@ -75,7 +75,6 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 			$data_layer_ua  = DataLayer::is_data_layer_ua();
 			$data_layer_ga4 = DataLayer::is_data_layer_ga4();
 			$currency_code  = get_option( 'woocommerce_currency' );
-
 			$items = self::prepare_order_items( $order, $data_layer_ua, $data_layer_ga4);
 
 			if ( $data_layer_ua ) {

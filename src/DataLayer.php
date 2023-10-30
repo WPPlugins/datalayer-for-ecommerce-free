@@ -62,7 +62,7 @@ if ( ! class_exists( 'DataLayer' ) ) :
 		 * @name 'is_data_layer_ua'
 		 */
 		public static function is_data_layer_ua() {
-			$options = get_option( 'tracking_option_pro' );
+			$options = get_option( 'options_tracking_option_free' );
 			if ( isset( $options['data_layer_google_tag_manager_enhanced_ecommerce'] ) ) {
 				if ( $options['data_layer_google_tag_manager_enhanced_ecommerce'] ) {
 					return true;
@@ -77,7 +77,7 @@ if ( ! class_exists( 'DataLayer' ) ) :
 		 * @name 'is_data_layer_ga4'
 		 */
 		public static function is_data_layer_ga4() {
-			$options = get_option( 'tracking_option_pro' );
+			$options = get_option( 'options_tracking_option_free' );
 			if ( isset( $options['data_layer_google_tag_manager_ecommerce_ga4'] ) ) {
 				if ( $options['data_layer_google_tag_manager_ecommerce_ga4'] ) {
 					return true;

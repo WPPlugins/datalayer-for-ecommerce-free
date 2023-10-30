@@ -36,7 +36,7 @@ if ( ! class_exists( 'RenderDataLayerPro' ) ) :
 		 * Start up
 		 */
 		private function __construct() {
-			$this->options = get_option( 'tracking_option_pro' );
+			$this->options = get_option( 'options_tracking_option_free' );
 			$checked_ua    = 0;
 			if ( isset( $this->options['data_layer_google_tag_manager_enhanced_ecommerce'] ) ) {
 				if ( $this->options['data_layer_google_tag_manager_enhanced_ecommerce'] ) {
@@ -51,26 +51,17 @@ if ( ! class_exists( 'RenderDataLayerPro' ) ) :
 			}
 			if ( $checked_ua || $checked_ga4 ) :
 				if ( ! $this->has_valid_requirements() ) {
-					add_action( 'admin_notices', array( $this, 'show_admin_notice' ) );
+					add_action( 'admin_notices', array( Notices::class, 'add_notice_requires_woocommerce_activated' ) );
 					return;
 				}
+
+				if ( $checked_ua ) :
+					add_action('admin_init', array( Notices::class, 'add_notice_datalayer_ua_deprecated' ) );
+				endif;
+
 				add_action( 'wp_head', array( $this, 'search_page_trigger' ), 30 );
 				add_action( 'woocommerce_thankyou', array( $this, 'purchase_trigger' ), 40 );
 			endif;
-		}
-
-		/**
-		 *  Admin Notice
-		 *
-		 * @name 'show_admin_notice'
-		 */
-		public function show_admin_notice() {
-			echo "<div class='notice notice-warning is-dismissible'>
-	            <p><b>DataLayer for WooCommerce FREE</b> requires WooCommerce activated.</p>
-	            <button type='button' class='notice-dismiss'>
-	                <span class='screen-reader-text'>Dismiss this notice.</span>
-	            </button>
-	        </div>";
 		}
 
 		/**
@@ -100,13 +91,11 @@ if ( ! class_exists( 'RenderDataLayerPro' ) ) :
 		 * @return object A single instance of this class.
 		 */
 		public static function instance() {
-			if ( null === static::$instance ) {
-				static::$instance = new static();
+			if ( null === self::$instance ) {
+				self::$instance = new self();
 			}
-			return static::$instance;
+			return self::$instance;
 		}
-
-		/** IMPRESSIONS, PRODUCTS */
 
 		/**
 		 * Search Page Trigger

@@ -35,13 +35,13 @@ if ( ! class_exists( 'Init' ) ) :
 		/**
 		 * Return an instance of this class.
 		 *
-		 * @return static::$instance
+		 * @return self::$instance
 		 */
 		public static function instance() {
-			if ( null === static::$instance ) {
-				static::$instance = new static();
+			if ( null === self::$instance ) {
+				self::$instance = new self();
 			}
-			return static::$instance;
+			return self::$instance;
 		}
 
 		/**
@@ -72,11 +72,7 @@ if ( ! class_exists( 'Init' ) ) :
 		 * Register_admin_classes function.
 		 */
 		private function register_admin_classes() {
-			if ( is_admin() ) {
-				if ( ! class_exists( 'AdminPage' ) ) :
-					AdminPage::instance();
-				endif;
-			}
+
 		}
 
 		/**
@@ -89,6 +85,9 @@ if ( ! class_exists( 'Init' ) ) :
 			if ( ! class_exists( 'RenderDataLayerPro' ) ) :
 				RenderDataLayerPro::instance();
 			endif;
+			if ( ! class_exists( 'AdminPageReact' ) ) :
+				AdminPageReact::instance();
+			endif;
 		}
 
 		/**
@@ -97,6 +96,7 @@ if ( ! class_exists( 'Init' ) ) :
 		public function declare_compatibility_hpos() {
 			if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
 				\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', 'datalayer-for-ecommerce-free/datalayer-for-ecommerce-free.php', true );
+				\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', 'datalayer-for-ecommerce-free/datalayer-for-ecommerce-free.php', true );
 			}
 		}
 	}

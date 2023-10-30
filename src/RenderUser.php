@@ -23,14 +23,8 @@ if ( ! class_exists( 'RenderUser' ) ) :
 		 * @name 'show_user_info'
 		 */
 		public static function show_user_info() {
-			$options = get_option( 'tracking_option_pro' );
-			if ( isset( $options['data_layer_google_tag_manager_show_user_info'] ) ) {
-				if ( 'No' === $options['data_layer_google_tag_manager_show_user_info'] ) {
-					return 'No';
-				}
-				return 'Yes';
-			}
-			return 'Yes';
+			$options = get_option( 'options_tracking_option_free' );
+			return $options['data_layer_google_tag_manager_show_user_info'];
 		}
 	}
 endif;

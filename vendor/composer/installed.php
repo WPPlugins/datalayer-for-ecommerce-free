@@ -1,24 +1,23 @@
-<?php return array (
-  'root' => 
-  array (
-    'pretty_version' => '1.0.0+no-version-set',
-    'version' => '1.0.0.0',
-    'aliases' => 
-    array (
+<?php return array(
+    'root' => array(
+        'name' => 'heitor/datalayer-for-ecommerce-free',
+        'pretty_version' => 'dev-master',
+        'version' => 'dev-master',
+        'reference' => '12b18987d141fda52ecf348bb0be4c16e4452ea9',
+        'type' => 'library',
+        'install_path' => __DIR__ . '/../../',
+        'aliases' => array(),
+        'dev' => false,
     ),
-    'reference' => NULL,
-    'name' => 'heitor/datalayer-for-woocommerce-free',
-  ),
-  'versions' => 
-  array (
-    'heitor/datalayer-for-woocommerce-free' => 
-    array (
-      'pretty_version' => '1.0.0+no-version-set',
-      'version' => '1.0.0.0',
-      'aliases' => 
-      array (
-      ),
-      'reference' => NULL,
+    'versions' => array(
+        'heitor/datalayer-for-ecommerce-free' => array(
+            'pretty_version' => 'dev-master',
+            'version' => 'dev-master',
+            'reference' => '12b18987d141fda52ecf348bb0be4c16e4452ea9',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
     ),
-  ),
 );

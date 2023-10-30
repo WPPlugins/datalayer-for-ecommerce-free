@@ -3,8 +3,8 @@ Contributors: arraycodes, heitor_tito, arrayevida
 Donate link: https://array.codes
 Tags: datalayer, gtm tag manager, analytics, ua, ga4, universal analytics
 Requires at least: 5.2.0
-Tested up to: 6.2.2
-Stable tag: 2.7.0
+Tested up to: 6.3.2
+Stable tag: 3.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -58,11 +58,18 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 
 == Screenshots ==
 
-1. Configurations screen plugin.
-2. Tags Universal Analytics with Google Analytics 4 tags as a complement imported
-3. Tags Google Analytics 4 imported
+1. Google Tag Manager Settings screen plugin.
+2. Ecommerce Settings screen plugin.
+3. Ecommerce Advanced screen plugin.
+4. Tags Universal Analytics with Google Analytics 4 tags as a complement imported
+5. Tags Google Analytics 4 imported
 
 == Changelog ==
+= 3.0.0 - 2023-10-30 =
+* New: Full compatibility with WooCommerce Blocks
+* New: New Modern Admin Page
+* Support: Support -> WP 6.3.2 WC 8.2.1
+
 = 2.7.0 - 2023-06-21 =
 * New: Select if user information show or not when logged
 * New: Full Compatibility HPOS - High-Performance order storage (COT)
