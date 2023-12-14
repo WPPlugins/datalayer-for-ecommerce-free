@@ -30,7 +30,7 @@ if ( ! class_exists( 'RenderProduct' ) ) :
 			$event_id       = DataLayer::generate_event_id_datalayer();
 			$data_layer_ua  = DataLayer::is_data_layer_ua();
 			$data_layer_ga4 = DataLayer::is_data_layer_ga4();
-			$currency_code  = get_option( 'woocommerce_currency' );
+			$currency_code  = get_woocommerce_currency();
 			$products       = array( $product );
 
 			$impressions = self::prepare_impressions_items( $products, null, 1, $data_layer_ua, $data_layer_ga4, false );

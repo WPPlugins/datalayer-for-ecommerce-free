@@ -3,8 +3,8 @@ Contributors: arraycodes, heitor_tito, arrayevida
 Donate link: https://array.codes
 Tags: datalayer, gtm tag manager, analytics, ua, ga4, universal analytics
 Requires at least: 5.2.0
-Tested up to: 6.4.1
-Stable tag: 3.1.0
+Tested up to: 6.4.2
+Stable tag: 3.2.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -65,6 +65,10 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 5. Tags Google Analytics 4 imported
 
 == Changelog ==
+= 3.2.0 - 2023-12-15 =
+* Update: Compatibility with multicurrency WPML plugin
+* Support: Support -> WP 6.4.2 WC 8.4.0
+
 = 3.1.0 - 2023-11-29 =
 * Update: Select only one datalayer type in ecommerce settings
 * Support: Support -> WP 6.4.1 WC 8.2.2

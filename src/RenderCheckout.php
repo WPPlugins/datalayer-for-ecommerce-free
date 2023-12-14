@@ -74,7 +74,7 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 			$event_id       = DataLayer::generate_event_id_datalayer();
 			$data_layer_ua  = DataLayer::is_data_layer_ua();
 			$data_layer_ga4 = DataLayer::is_data_layer_ga4();
-			$currency_code  = get_option( 'woocommerce_currency' );
+			$currency_code  = get_woocommerce_currency();
 			$items = self::prepare_order_items( $order, $data_layer_ua, $data_layer_ga4);
 
 			if ( $data_layer_ua ) {
