@@ -34,8 +34,10 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 			$transaction_id       = $order->get_order_number();
 
 			$visitor_contact_info = array();
+			$usr                  = new User();
+			$show_user_info       = $usr->show_user_info();
 
-			if ( RenderUser::show_user_info() ) {
+			if ( $show_user_info ) {
 				$email        = $order->get_billing_email();
 				$phone_number = $order->get_billing_phone();
 				$first_name   = $order->get_billing_first_name();
@@ -75,6 +77,7 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 			$data_layer_ua  = DataLayer::is_data_layer_ua();
 			$data_layer_ga4 = DataLayer::is_data_layer_ga4();
 			$currency_code  = get_woocommerce_currency();
+			$discount     = $order->get_discount_total();
 			$items = self::prepare_order_items( $order, $data_layer_ua, $data_layer_ga4);
 
 			if ( $data_layer_ua ) {
@@ -109,6 +112,7 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 						'value'          => (float) $transaction_total,
 						'tax'            => (float) $transaction_tax,
 						'shipping'       => (float) $transaction_shipping,
+						'discount'       => (float) $discount,
 						'coupon'         => $coupon,
 						'items'          => $items,
 						'status'         => $status,
@@ -136,15 +140,41 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 		 */
 		public static function prepare_order_items( $products, $data_layer_ua, $data_layer_ga4 ) {
 
+			$tax                         = DataLayer::get_woocommerce_tax_display_shop();
 			$product_data                = array();
 			$count                       = 0;
+			$count_index                 = 1;
 
 			foreach ( $products->get_items() as $item ) {
+
+				$price = $products->get_item_total($item);
+				if ($tax) {
+					$price = $products->get_item_total($item, true);
+				}
+
+				$sku = $item->get_product_id();
+
+				$category           = array();
+				$product_categories = get_the_terms($sku, 'product_cat');
+				if ( ( is_array($product_categories) ) && ( count($product_categories) > 0 ) ) {
+					$count_category = 1;
+					foreach ($product_categories as $product_cat) {
+						$category_key            = ( 1 === $count_category ) ? 'item_category' : 'item_category' . $count_category;
+						$category[$category_key] = $product_cat->name;
+						++$count_category;
+					}
+				}
+
+				$product_get = wc_get_product( $sku );
+				$name        = $product_get->get_name();
 
 				$variant = '';
 				if ( $item->get_variation_id() !== '0' ) {
 					$product_variable = new \WC_Product_Variation($item->get_variation_id());
-					$variations_data  = $product_variable->get_attributes();
+
+					$sku  = $product_variable->get_id();
+
+					$variations_data = $product_variable->get_attributes();
 					if ( is_array($variations_data) && ! empty($variations_data) ) {
 						foreach ( $variations_data as $variation_data ) {
 							if ( end($variations_data) === $variation_data ) {
@@ -156,21 +186,15 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 					}
 				}
 
-				$price = $products->get_item_total($item);
-
-				$sku = $item->get_product_id();
-
-				$product_categories = get_the_terms($sku, 'product_cat');
-				if ( ( is_array($product_categories) ) && ( count($product_categories) > 0 ) ) {
-					$product_cat = array_pop($product_categories);
-					$product_cat = $product_cat->name;
-				} else {
-					$product_cat = '';
-				}
-
 				if ( $data_layer_ua ) {
+					if ( ( is_array($product_categories) ) && ( count($product_categories) > 0 ) ) {
+						$product_cat = array_shift($product_categories);
+						$product_cat = $product_cat->name;
+					} else {
+						$product_cat = '';
+					}
 					$product_data[$count] = array(
-						'name'     => $item['name'],
+						'name'     => $name,
 						'id'       => $sku,
 						'price'    => (float) $price,
 						'category' => $product_cat,
@@ -179,17 +203,19 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 					);
 				}
 				if ( $data_layer_ga4 ) {
-					$product_data[$count] = array(
-						'item_name'     => $item['name'],
+					$product_data[$count]  = array(
+						'item_name'     => $name,
 						'item_id'       => $sku,
 						'price'         => (float) $price,
-						'item_category' => $product_cat,
+						'index'         => $count_index,
 						'item_variant'   => $variant,
 						'quantity'      => (float) abs($item['qty']),
 					);
+					$product_data[$count] += $category;
 				}
 
-				$count++;
+				++$count;
+				++$count_index;
 			}
 
 			return $product_data;

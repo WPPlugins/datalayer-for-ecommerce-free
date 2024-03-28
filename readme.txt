@@ -3,8 +3,8 @@ Contributors: arraycodes, heitor_tito, arrayevida
 Donate link: https://array.codes
 Tags: datalayer, gtm tag manager, analytics, ua, ga4, universal analytics
 Requires at least: 5.2.0
-Tested up to: 6.4.2
-Stable tag: 3.2.0
+Tested up to: 6.4.3
+Stable tag: 3.3.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -18,7 +18,7 @@ With Datalayer for WooCommerce FREE enabled, you will have some actions availabl
 2. Purchases
 
 <b>Need all available events, all tags (UA, GA4, Ads, Facebook, Pinterest and TikTok), all features and support for all tools?</b>
-Get the PRO version from the Official WooCommerce Store: <a href="https://woocommerce.com/products/datalayer-for-woocommerce/" target="_blank">Datalayer for WooCommerce PRO</a>
+Get the PRO version from the Official WooCommerce Store: <a href="https://woo.com/products/datalayer-for-woocommerce/" target="_blank">Datalayer for WooCommerce PRO</a>
 
 <b>Discover our demo store:</b>
 <a href="https://demoshop.arrayevida.com.br/" target="_blank">Demo Shop</a>
@@ -65,6 +65,12 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 5. Tags Google Analytics 4 imported
 
 == Changelog ==
+= 3.3.0 - 2024-03-27 =
+* New: Parameter item_category with multiples categories in all events
+* Fix: Php 8.2 deprecated function get options
+* Fix: Product tax update in item price
+* Support: Support -> WP 6.4.3 WC 8.7.0
+
 = 3.2.0 - 2023-12-15 =
 * Update: Compatibility with multicurrency WPML plugin
 * Support: Support -> WP 6.4.2 WC 8.4.0

@@ -99,16 +99,20 @@ if ( ! class_exists( 'RenderProduct' ) ) :
 		public static function prepare_impressions_items( $products, $variation_id, $quantity, $data_layer_ua, $data_layer_ga4, $enqueue_script ) {
 
 			$product_brand_taxonomy_slug    = '';
+			$tax                            = DataLayer::get_woocommerce_tax_display_shop();
 			$impressions                    = array();
 			$count                          = 1;
 			foreach ( $products as $key => $product ) :
+				if (!$product) {
+					return array();
+				}
 				$category_ids     = $product->get_category_ids();
 				$count_categories = 1;
 				$category         = array();
 				foreach ($category_ids as $category_id) {
 					$category_key            = ( 1 === $count_categories ) ? 'item_category' : 'item_category' . $count_categories;
 					$category[$category_key] = get_the_category_by_ID($category_id);
-					$count_categories++;
+					++$count_categories;
 				}
 
 				$brand_ids = wc_get_product_term_ids($product->get_id(), $product_brand_taxonomy_slug);
@@ -144,6 +148,9 @@ if ( ! class_exists( 'RenderProduct' ) ) :
 				}
 
 				$list = '';
+				if ( is_front_page() ) {
+					$list = 'Home';
+				}
 				if ( is_shop() ) {
 					$list = 'Shop';
 				}
@@ -186,14 +193,14 @@ if ( ! class_exists( 'RenderProduct' ) ) :
 						'index'          => $count,
 						'quantity' => $quantity,
 						'item_brand' => $brand,
-						'item_variant'   => $variant
+						'item_variant'   => $variant,
 						/** 'item_list_id' => */
 						/** 'discount' => */
 					);
 					$impressions[$key] += $category;
 				}
 
-				$count++;
+				++$count;
 			endforeach;
 			return $impressions;
 		}

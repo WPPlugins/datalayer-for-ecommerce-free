@@ -98,5 +98,14 @@ if ( ! class_exists( 'DataLayer' ) ) :
 			return substr( str_shuffle( str_repeat( $pool, 10 ) ), 0, 10 );
 		}
 
+		/**
+		 * Get_woocommerce_tax_display_shop.
+		 *
+		 * @name 'get_woocommerce_tax_display_shop'
+		 */
+		public static function get_woocommerce_tax_display_shop() {
+			return get_option( 'woocommerce_tax_display_shop' ) === 'incl';
+		}
+
 	}
 endif;
