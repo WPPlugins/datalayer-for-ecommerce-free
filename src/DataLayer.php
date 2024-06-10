@@ -19,44 +19,6 @@ if ( ! class_exists( 'DataLayer' ) ) :
 	class DataLayer {
 
 		/**
-		 * Push to DataLayer
-		 *
-		 * @param array $data_layer     Receive values and encoded.
-		 * @name 'push_to_data_layer'
-		 */
-		public static function push_to_data_layer( $data_layer ) {
-			$encoded_data_layer = wp_json_encode( $data_layer );
-			wc_enqueue_js(
-				'
-        if(typeof dataLayer == "undefined"){
-            dataLayer = [];
-        }
-        dataLayer.push(' . $encoded_data_layer . ');
-        '
-			);
-		}
-
-		/**
-		 * Push to DataLayer with TimeOut
-		 *
-		 * @param array $data_layer     Receive values and encoded.
-		 * @name 'push_to_data_layer'
-		 */
-		public static function push_to_data_layer_sleep( $data_layer ) {
-			$encoded_data_layer = wp_json_encode( $data_layer );
-			wc_enqueue_js(
-				'
-        setTimeout( function() {
-        if(typeof dataLayer == "undefined"){
-            dataLayer = [];
-        }
-            dataLayer.push(' . $encoded_data_layer . ')
-        }, 5000);
-        '
-			);
-		}
-
-		/**
 		 * Verify if DataLayer is UA option
 		 *
 		 * @name 'is_data_layer_ua'

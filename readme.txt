@@ -1,10 +1,10 @@
 === Datalayer for WooCommerce FREE ===
 Contributors: arraycodes, heitor_tito, arrayevida
 Donate link: https://array.codes
-Tags: datalayer, gtm tag manager, analytics, ua, ga4, universal analytics
+Tags: datalayer, gtm tag manager, analytics, ga4
 Requires at least: 5.2.0
-Tested up to: 6.4.3
-Stable tag: 3.3.0
+Tested up to: 6.5.3
+Stable tag: 3.4.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -65,6 +65,11 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woo.co
 5. Tags Google Analytics 4 imported
 
 == Changelog ==
+= 3.4.0 - 2024-06-10 =
+* Update: Push Datalayer function without jQuery
+* Update: Get Country Code Phone Number User
+* Support: Support -> WP 6.5.3 WC 8.9.2
+
 = 3.3.0 - 2024-03-27 =
 * New: Parameter item_category with multiples categories in all events
 * Fix: Php 8.2 deprecated function get options

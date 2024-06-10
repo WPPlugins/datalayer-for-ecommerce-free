@@ -28,6 +28,13 @@ if ( ! class_exists( 'RegisterTagManager' ) ) :
 		protected static $instance = null;
 
 		/**
+		 * Options
+		 *
+		 * @var array $options Options.
+		 */
+		private $options;
+
+		/**
 		 * RegisterTagManager constructor.
 		 */
 		private function __construct() {

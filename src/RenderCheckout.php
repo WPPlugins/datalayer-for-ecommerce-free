@@ -8,6 +8,9 @@
 
 namespace DatalayerForWoocommerceFree;
 
+use DatalayerForWoocommerceFree\JsScriptManager\JsScriptInjector;
+use DatalayerForWoocommerceFree\User\User;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -39,7 +42,7 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 
 			if ( $show_user_info ) {
 				$email        = $order->get_billing_email();
-				$phone_number = $order->get_billing_phone();
+				$phone_number = $usr->getPhoneNumberE164( $order->get_billing_phone() );
 				$first_name   = $order->get_billing_first_name();
 				$last_name    = $order->get_billing_last_name();
 				$street       = $order->get_billing_address_1();
@@ -122,10 +125,10 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 			}
 
 			if ( $data_layer_ua ) {
-				DataLayer::push_to_data_layer( $data_layer );
+				JsScriptInjector::push_to_data_layer( $data_layer );
 			}
 			if ( $data_layer_ga4 ) {
-				DataLayer::push_to_data_layer_sleep( $data_layer );
+				JsScriptInjector::push_to_data_layer_sleep( $data_layer );
 			}
 
 		}

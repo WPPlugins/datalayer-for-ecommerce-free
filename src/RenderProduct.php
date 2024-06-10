@@ -7,6 +7,7 @@
  */
 
 namespace DatalayerForWoocommerceFree;
+use DatalayerForWoocommerceFree\JsScriptManager\JsScriptInjector;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -68,7 +69,7 @@ if ( ! class_exists( 'RenderProduct' ) ) :
 						'impressions'  => $impressions_related,
 					),
 				);
-				DataLayer::push_to_data_layer( $data_layer );
+				JsScriptInjector::push_to_data_layer( $data_layer );
 			}
 			if ( $data_layer_ga4 ) {
 				$data_layer = array(
@@ -80,7 +81,7 @@ if ( ! class_exists( 'RenderProduct' ) ) :
 						'items'    => $impressions
 					),
 				);
-				DataLayer::push_to_data_layer_sleep( $data_layer );
+				JsScriptInjector::push_to_data_layer_sleep( $data_layer );
 			}
 
 		}
