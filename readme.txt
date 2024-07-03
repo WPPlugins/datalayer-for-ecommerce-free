@@ -3,8 +3,8 @@ Contributors: arraycodes, heitor_tito, arrayevida
 Donate link: https://array.codes
 Tags: datalayer, gtm tag manager, analytics, ga4
 Requires at least: 5.2.0
-Tested up to: 6.5.3
-Stable tag: 3.4.0
+Tested up to: 6.5.5
+Stable tag: 4.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -18,7 +18,7 @@ With Datalayer for WooCommerce FREE enabled, you will have some actions availabl
 2. Purchases
 
 <b>Need all available events, all tags (UA, GA4, Ads, Facebook, Pinterest and TikTok), all features and support for all tools?</b>
-Get the PRO version from the Official WooCommerce Store: <a href="https://woo.com/products/datalayer-for-woocommerce/" target="_blank">Datalayer for WooCommerce PRO</a>
+Get the PRO version from the Official WooCommerce Store: <a href="https://woocommerce.com/products/datalayer-for-woocommerce/" target="_blank">Datalayer for WooCommerce PRO</a>
 
 <b>Discover our demo store:</b>
 <a href="https://demoshop.arrayevida.com.br/" target="_blank">Demo Shop</a>
@@ -65,6 +65,10 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woo.co
 5. Tags Google Analytics 4 imported
 
 == Changelog ==
+= 4.0.0 - 2024-07-03 =
+* Remove: Option DataLayer for WooCommerce Enhanced Ecommerce removed
+* Support: Support -> WP 6.5.5 WC 9.0.2
+
 = 3.4.0 - 2024-06-10 =
 * Update: Push Datalayer function without jQuery
 * Update: Get Country Code Phone Number User
