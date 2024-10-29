@@ -79,13 +79,13 @@ if ( ! class_exists( 'Init' ) ) :
 		 * Register_public_classes function.
 		 */
 		private function register_public_classes() {
-			if ( ! class_exists( 'RegisterTagManager' ) ) :
+			if ( class_exists( 'DatalayerForWoocommerceFree\RegisterTagManager' ) ) :
 				RegisterTagManager::instance();
 			endif;
-			if ( ! class_exists( 'RenderDataLayerPro' ) ) :
+			if ( class_exists( 'DatalayerForWoocommerceFree\RenderDataLayerPro' ) ) :
 				RenderDataLayerPro::instance();
 			endif;
-			if ( ! class_exists( 'AdminPageReact' ) ) :
+			if ( class_exists( 'DatalayerForWoocommerceFree\AdminPageReact' ) ) :
 				AdminPageReact::instance();
 			endif;
 		}

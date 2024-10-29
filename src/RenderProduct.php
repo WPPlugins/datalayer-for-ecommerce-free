@@ -26,7 +26,7 @@ if ( ! class_exists( 'RenderProduct' ) ) :
 		 * @param array  $products_related   Product Related.
 		 * @name 'mount_measuring_views_of_product_details_data_layer'
 		 */
-		public static function mount_measuring_views_of_product_details_data_layer( $product, $products_related ) {
+		public static function mount_measuring_views_of_product_details_data_layer( $product ) {
 
 			$event_id       = DataLayer::generate_event_id_datalayer();
 			$data_layer_ua  = DataLayer::is_data_layer_ua();
@@ -36,41 +36,6 @@ if ( ! class_exists( 'RenderProduct' ) ) :
 
 			$impressions = self::prepare_impressions_items( $products, null, 1, $data_layer_ua, $data_layer_ga4, false );
 
-			if ( $data_layer_ua ) {
-				$impressions_related = array();
-				$count               = 1;
-				foreach ( $products_related as $product_related ) :
-					$category_ids_related = $product_related->get_category_ids();
-					$category_related     = '';
-					if ( isset( $category_ids_related[0] ) ) {
-						$category_related = get_the_category_by_ID( $category_ids_related[0] );
-					}
-					$impressions_related[] = array(
-						'name'     => $product_related->get_name(),
-						'id'       => $product_related->get_id(),
-						'sku'      => $product_related->get_sku(),
-						'price'    => $product_related->get_price(),
-						/** 'brand'=>$product->, */
-						'category' => $category_related,
-						/** 'variant'=>$variant, */
-						'list'     => 'Related Products',
-						'position' => $count,
-					);
-					$count++;
-				endforeach;
-
-				$data_layer = array(
-					'event_id'  => $event_id,
-					'ecommerce' => array(
-						'currencyCode' => $currency_code,
-						'detail'       => array(
-							'products' => $impressions
-						),
-						'impressions'  => $impressions_related,
-					),
-				);
-				JsScriptInjector::push_to_data_layer( $data_layer );
-			}
 			if ( $data_layer_ga4 ) {
 				$data_layer = array(
 					'event'     => 'view_item',
@@ -204,6 +169,41 @@ if ( ! class_exists( 'RenderProduct' ) ) :
 				++$count;
 			endforeach;
 			return $impressions;
+		}
+
+		/**
+		 * Measuring product impressions
+		 *
+		 * @param array $products     Receive global Products.
+		 * @name 'mount_measuring_product_impressions_data_layer'
+		 */
+		public static function mount_measuring_product_impressions_data_layer( $products ) {
+
+			$event_id       = DataLayer::generate_event_id_datalayer();
+			$data_layer_ua  = DataLayer::is_data_layer_ua();
+			$data_layer_ga4 = DataLayer::is_data_layer_ga4();
+			$currency_code  = get_woocommerce_currency();
+
+			$impressions = self::prepare_impressions_items( $products, null, 1, $data_layer_ua, $data_layer_ga4, false );
+
+			if (is_product()) {
+				$impressions = array_map(function ( $item ) {
+					$item['item_list_name'] = 'Related Products';
+					return $item;
+				}, $impressions);
+			}
+
+			if ( $data_layer_ga4 ) {
+				$data_layer = array(
+					'event'     => 'view_item_list',
+					'event_id'  => $event_id,
+					'ecommerce' => array(
+						'currency' => $currency_code,
+						'items'    => $impressions,
+					),
+				);
+				JsScriptInjector::push_to_data_layer_sleep( $data_layer );
+			}
 		}
 
 	}

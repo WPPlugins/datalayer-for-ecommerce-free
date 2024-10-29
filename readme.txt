@@ -3,8 +3,8 @@ Contributors: arraycodes, heitor_tito, arrayevida
 Donate link: https://array.codes
 Tags: datalayer, gtm tag manager, analytics, ga4
 Requires at least: 5.2.0
-Tested up to: 6.5.5
-Stable tag: 4.0.0
+Tested up to: 6.6.2
+Stable tag: 4.3.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -15,9 +15,10 @@ The Data Layer is an object that makes available in real time the information th
 With Datalayer for WooCommerce FREE enabled, you will have some actions available in an easily readable javascript object via Google Tag Manager or code and thus evaluate the following advanced eCommerce activities:
 
 1. Product Detail Impressions
-2. Purchases
+2. Related Products in Product Page
+3. Purchase
 
-<b>Need all available events, all tags (UA, GA4, Ads, Facebook, Pinterest and TikTok), all features and support for all tools?</b>
+<b>Need all available events, all tags (Google Analytics 4, Google Ads, Meta Ads, Pinterest Ads, TikTok Ads, Microsoft Ads), all features and support for all tools?</b>
 Get the PRO version from the Official WooCommerce Store: <a href="https://woocommerce.com/products/datalayer-for-woocommerce/" target="_blank">Datalayer for WooCommerce PRO</a>
 
 <b>Discover our demo store:</b>
@@ -32,7 +33,6 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 = Configuration =
 
 <b>Google Tag Manager ID</b> -> Enter the GTM-XXXXXX ID to activate the Google Tag Manager code snippet
-<b>DataLayer for WooCommerce Enhanced Ecommerce</b> -> Enable this option if you use <a href="https://developers.google.com/analytics/devguides/collection/ua/gtm/enhanced-ecommerce" target="_blank">Google Analytics UA</a> with <a href="https://support.google.com/analytics/answer/9744165" target="_blank">Google Analytics 4 (GA4) tags as a complement to UA</a>
 <b>DataLayer for WooCommerce Ecommerce GA4</b> -> Enable this option if you use only <a href="https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?client_type=gtm" target="_blank">Google Analytics 4 (GA4)</a>
 <b>Show user info</b> -> Select if user information show or not when logged
 
@@ -40,31 +40,26 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 
 1. Download the workspace.zip file in WooCommerce > Datalayer for WooCommerce > Download import File GTM.
 2. Go to Google Tag Manager > Admin > Import Container
-3. Select the file you want to import:
-	GTM-UA-with-GA4-complement-FREE.json  -> If you want to use Analytics UA tags and variables, GA4 as a complement.
-	GTM-GA4-FREE.json -> If you want to use only Analytics GA4 tags and variables.
+3. Select the file you want to import: GTM-GA4-FREE.json
 4. After selecting the file, import the tags.
-
-
-= Settings Universal Analytics with Google Analytics 4 tags as a complement =
-
-1. In GTM, go to the variables menu and add your Google Analytics UA and click save.
-2. In GTM, go to the tag GA4 – Tag and add your measurement id and click save.
 
 
 = Settings Google Analytics 4 =
 
-1. In GTM, go to the Tags menu and select the tag GA4 – Tag, enter the id of your GA4 and click on save.
+1. In GTM, go to the tag GA4 – Tag and add your measurement id and click save.
 
 == Screenshots ==
 
 1. Google Tag Manager Settings screen plugin.
 2. Ecommerce Settings screen plugin.
 3. Ecommerce Advanced screen plugin.
-4. Tags Universal Analytics with Google Analytics 4 tags as a complement imported
-5. Tags Google Analytics 4 imported
+4. Tags Google Analytics 4 imported
 
 == Changelog ==
+= 4.3.0 - 2024-10-28 =
+* New: Option Show view_item_list related product in product page
+* Support: Support -> WP 6.6.2 WC 9.3.3
+
 = 4.0.0 - 2024-07-03 =
 * Remove: Option DataLayer for WooCommerce Enhanced Ecommerce removed
 * Support: Support -> WP 6.5.5 WC 9.0.2

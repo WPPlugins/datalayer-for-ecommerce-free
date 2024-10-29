@@ -69,5 +69,21 @@ if ( ! class_exists( 'DataLayer' ) ) :
 			return get_option( 'woocommerce_tax_display_shop' ) === 'incl';
 		}
 
+		/**
+		 * Get_related_product_show.
+		 *
+		 * @name 'get_related_product_show'
+		 */
+		public static function get_related_product_show() {
+			$options = get_option( 'options_tracking_option_free' );
+			if ( isset( $options['data_layer_google_tag_manager_related_product_show'] ) ) {
+				if ( $options['data_layer_google_tag_manager_related_product_show'] ) {
+					return true;
+				}
+				return false;
+			}
+			return false;
+		}
+
 	}
 endif;

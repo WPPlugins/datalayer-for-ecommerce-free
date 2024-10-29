@@ -119,6 +119,7 @@ if ( ! class_exists( 'AdminPageReact' ) ) :
 								'data_layer_google_tag_manager_enhanced_ecommerce' => false,
 								'data_layer_google_tag_manager_ecommerce_ga4' => false,
 								'data_layer_google_tag_manager_show_user_info' => false,
+								'data_layer_google_tag_manager_related_product_show' => false,
 							),
 							'properties' => array(
 								'tracking_google_tag_manager' => array(
@@ -131,6 +132,9 @@ if ( ! class_exists( 'AdminPageReact' ) ) :
 									'type' => 'boolean',
 								),
 								'data_layer_google_tag_manager_show_user_info' => array(
+									'type' => 'boolean',
+								),
+								'data_layer_google_tag_manager_related_product_show' => array(
 									'type' => 'boolean',
 								),
 							),

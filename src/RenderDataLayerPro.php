@@ -8,6 +8,9 @@
 
 namespace DatalayerForWoocommerceFree;
 
+use DatalayerForWoocommerceFree\Blocks\FunctionsWoocommerceBlocks;
+use DatalayerForWoocommerceFree\JsScriptManager\JsScriptInjector;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -31,6 +34,31 @@ if ( ! class_exists( 'RenderDataLayerPro' ) ) :
 		 * @var $options Options Page.
 		 */
 		private $options;
+
+		/**
+		 * Stores the products
+		 *
+		 * @var array $stored_products Store Products
+		 */
+		private $stored_products = array();
+
+		/**
+		 * Adds products to the storage
+		 *
+		 * @param object $product Product.
+		 */
+		public function add_product_to_storage( $product ) {
+			$this->stored_products[] = $product;
+		}
+
+		/**
+		 * Gets the stored products
+		 *
+		 * @return array
+		 */
+		public function get_stored_products() {
+			return $this->stored_products;
+		}
 
 		/**
 		 * Start up
@@ -60,6 +88,8 @@ if ( ! class_exists( 'RenderDataLayerPro' ) ) :
 				endif;
 
 				add_action( 'wp_head', array( $this, 'search_page_trigger' ), 30 );
+				add_action('woocommerce_before_shop_loop_item', array( $this, 'get_ids_shop_loop_item_frontpage' ) );
+				add_action('wp_footer', array( $this, 'render_stored_products' ));
 				add_action( 'woocommerce_thankyou', array( $this, 'purchase_trigger' ), 40 );
 			endif;
 		}
@@ -106,16 +136,7 @@ if ( ! class_exists( 'RenderDataLayerPro' ) ) :
 			/** VIEW PRODUCT DETAILS */
 			if ( is_product() ) {
 				$product = wc_get_product( get_the_ID() );
-				if ( is_object( $product ) ) {
-					$products_related = array();
-				}
-				$product_related_products = wc_get_related_products( get_the_ID(), 3 );
-				if ( is_array( $product_related_products ) && ! empty( $product_related_products ) ) :
-					foreach ( $product_related_products as $key => $post ) :
-						$products_related[] = wc_get_product( $post );
-					endforeach;
-				endif;
-				RenderProduct::mount_measuring_views_of_product_details_data_layer( $product, $products_related );
+				RenderProduct::mount_measuring_views_of_product_details_data_layer( $product );
 			}
 		}
 
@@ -127,6 +148,32 @@ if ( ! class_exists( 'RenderDataLayerPro' ) ) :
 		public function purchase_trigger( $order_id ) {
 			/** PURCHASE */
 			RenderCheckout::measuring_checkout_purchase_data_layer( $order_id );
+		}
+
+		/**
+		 * Get ids shop loop item frontpage IMPRESSIONS FRONTPAGE
+		 *
+		 * @name 'get_ids_shop_loop_item_frontpage'
+		 */
+		public function get_ids_shop_loop_item_frontpage() {
+			if ( is_product() ) {
+				global $product;
+				if ($product) {
+					$this->add_product_to_storage( $product );
+				}
+			}
+		}
+
+		/**
+		 * Renders the stored products
+		 */
+		public function render_stored_products() {
+			if ( is_product() && !FunctionsWoocommerceBlocks::has_block_product_category() && DataLayer::get_related_product_show()) {
+				$stored_products = $this->get_stored_products();
+				if ( ! empty( $stored_products ) ) {
+					RenderProduct::mount_measuring_product_impressions_data_layer( $stored_products );
+				}
+			}
 		}
 
 	}
