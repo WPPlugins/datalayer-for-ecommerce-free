@@ -51,8 +51,15 @@ if ( ! class_exists( 'AdminPageReact' ) ) :
 		 */
 		public function add_extension_register_script() {
 
-			if ( ! method_exists( '\Automattic\WooCommerce\Admin\PageController', 'is_admin_or_embed_page' ) || ! \Automattic\WooCommerce\Admin\PageController::is_admin_or_embed_page() ) {
-				return;
+			if ( defined( 'WC_VERSION' ) && version_compare( \WC_VERSION, '6.5', '>=' ) ) {
+				if ( ! method_exists( '\Automattic\WooCommerce\Admin\PageController', 'is_admin_or_embed_page' ) || ! \Automattic\WooCommerce\Admin\PageController::is_admin_or_embed_page() ) {
+					return;
+				}
+			} else {
+				wp_register_script( 'inline-datalayer', '', array(), '1.0', true );
+				wp_enqueue_script( 'inline-datalayer' );
+				$inline_script = 'document.body.classList.add("woocommerce-admin-page__datalayer-for-woocommerce");';
+				wp_add_inline_script( 'inline-datalayer', $inline_script );
 			}
 
 			$script_path       = '/../assets/build/index.js';

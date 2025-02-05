@@ -3,8 +3,8 @@ Contributors: arraycodes, heitor_tito, arrayevida
 Donate link: https://array.codes
 Tags: datalayer, gtm tag manager, analytics, ga4
 Requires at least: 5.2.0
-Tested up to: 6.6.2
-Stable tag: 4.3.0
+Tested up to: 6.7.1
+Stable tag: 4.6.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -56,6 +56,10 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 4. Tags Google Analytics 4 imported
 
 == Changelog ==
+= 4.6.0 - 2025-01-29 =
+* Update: Packages dependencies
+* Support: Support -> WP 6.7.1 WC 9.6.0
+
 = 4.3.0 - 2024-10-28 =
 * New: Option Show view_item_list related product in product page
 * Support: Support -> WP 6.6.2 WC 9.3.3

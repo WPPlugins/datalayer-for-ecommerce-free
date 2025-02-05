@@ -3,7 +3,7 @@
         'name' => 'heitor/datalayer-for-ecommerce-free',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'f1a624dc4047985b1058e09c9c51a92b9811139a',
+        'reference' => 'c367c46c279c1e1c5ccf0e69cd6f14f237fb4d51',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'heitor/datalayer-for-ecommerce-free' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'f1a624dc4047985b1058e09c9c51a92b9811139a',
+            'reference' => 'c367c46c279c1e1c5ccf0e69cd6f14f237fb4d51',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
