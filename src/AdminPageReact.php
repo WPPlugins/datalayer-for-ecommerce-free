@@ -58,7 +58,7 @@ if ( ! class_exists( 'AdminPageReact' ) ) :
 			} else {
 				wp_register_script( 'inline-datalayer', '', array(), '1.0', true );
 				wp_enqueue_script( 'inline-datalayer' );
-				$inline_script = 'document.body.classList.add("woocommerce-admin-page__datalayer-for-woocommerce");';
+				$inline_script = 'document.body.classList.add("woocommerce-admin-page__datalayer-for-ecommerce-free");';
 				wp_add_inline_script( 'inline-datalayer', $inline_script );
 			}
 
