@@ -7,4 +7,18 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
+    'DatalayerForWoocommerceFree\\Activate' => $baseDir . '/src/Activate.php',
+    'DatalayerForWoocommerceFree\\AdminPageReact' => $baseDir . '/src/AdminPageReact.php',
+    'DatalayerForWoocommerceFree\\Blocks\\FunctionsWoocommerceBlocks' => $baseDir . '/src/Blocks/FunctionsWoocommerceBlocks.php',
+    'DatalayerForWoocommerceFree\\DataLayer' => $baseDir . '/src/DataLayer.php',
+    'DatalayerForWoocommerceFree\\Deactivate' => $baseDir . '/src/Deactivate.php',
+    'DatalayerForWoocommerceFree\\Init' => $baseDir . '/src/Init.php',
+    'DatalayerForWoocommerceFree\\JsScriptManager\\JsQueueManager' => $baseDir . '/src/JsScriptManager/JsQueueManager.php',
+    'DatalayerForWoocommerceFree\\JsScriptManager\\JsScriptInjector' => $baseDir . '/src/JsScriptManager/JsScriptInjector.php',
+    'DatalayerForWoocommerceFree\\Notices' => $baseDir . '/src/Notices.php',
+    'DatalayerForWoocommerceFree\\RegisterTagManager' => $baseDir . '/src/RegisterTagManager.php',
+    'DatalayerForWoocommerceFree\\RenderCheckout' => $baseDir . '/src/RenderCheckout.php',
+    'DatalayerForWoocommerceFree\\RenderDataLayerPro' => $baseDir . '/src/RenderDataLayerPro.php',
+    'DatalayerForWoocommerceFree\\RenderProduct' => $baseDir . '/src/RenderProduct.php',
+    'DatalayerForWoocommerceFree\\User\\User' => $baseDir . '/src/User/User.php',
 );
