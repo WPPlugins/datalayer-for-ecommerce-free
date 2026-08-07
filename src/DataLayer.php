@@ -85,5 +85,21 @@ if ( ! class_exists( 'DataLayer' ) ) :
 			return false;
 		}
 
+		/**
+		 * Get_purchase_value_without_tax.
+		 *
+		 * @name 'get_purchase_value_without_tax'
+		 */
+		public static function get_purchase_value_without_tax(): bool {
+			$options = get_option( 'options_tracking_option_free' );
+			if ( isset( $options['data_layer_google_tag_manager_purchase_value_without_tax'] ) ) {
+				if ( $options['data_layer_google_tag_manager_purchase_value_without_tax'] ) {
+					return true;
+				}
+				return false;
+			}
+			return false;
+		}
+
 	}
 endif;

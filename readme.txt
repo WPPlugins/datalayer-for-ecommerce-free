@@ -3,8 +3,8 @@ Contributors: arraycodes, heitor_tito, arrayevida
 Donate link: https://array.codes
 Tags: datalayer, gtm tag manager, analytics, ga4
 Requires at least: 5.2.0
-Tested up to: 6.8.1
-Stable tag: 5.1.0
+Tested up to: 7.0.3
+Stable tag: 5.5.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -56,6 +56,11 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 4. Tags Google Analytics 4 imported
 
 == Changelog ==
+= 5.5.0 - 2026-08-06 =
+* New: Option Trigger Purchase only once - prevents a duplicate purchase event when the customer refreshes the thank you page
+* New: Option Purchase value without tax
+* Support: Support -> WP 7.0.3 WC 11.0.0
+
 = 5.1.0 - 2026-03-05 =
 * Update: Packages dependencies
 * Support: Support -> WP 6.9 WC 10.5.3

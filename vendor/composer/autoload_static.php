@@ -4,17 +4,17 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitb2278d98629c5d3498d64528ec5f980d
+class ComposerStaticInitf8cb3009cb93e14b45c14e7c764286d1
 {
     public static $prefixLengthsPsr4 = array (
-        'D' => 
+        'D' =>
         array (
             'DatalayerForWoocommerceFree\\' => 28,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'DatalayerForWoocommerceFree\\' => 
+        'DatalayerForWoocommerceFree\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src',
         ),
@@ -22,28 +22,14 @@ class ComposerStaticInitb2278d98629c5d3498d64528ec5f980d
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-        'DatalayerForWoocommerceFree\\Activate' => __DIR__ . '/../..' . '/src/Activate.php',
-        'DatalayerForWoocommerceFree\\AdminPageReact' => __DIR__ . '/../..' . '/src/AdminPageReact.php',
-        'DatalayerForWoocommerceFree\\Blocks\\FunctionsWoocommerceBlocks' => __DIR__ . '/../..' . '/src/Blocks/FunctionsWoocommerceBlocks.php',
-        'DatalayerForWoocommerceFree\\DataLayer' => __DIR__ . '/../..' . '/src/DataLayer.php',
-        'DatalayerForWoocommerceFree\\Deactivate' => __DIR__ . '/../..' . '/src/Deactivate.php',
-        'DatalayerForWoocommerceFree\\Init' => __DIR__ . '/../..' . '/src/Init.php',
-        'DatalayerForWoocommerceFree\\JsScriptManager\\JsQueueManager' => __DIR__ . '/../..' . '/src/JsScriptManager/JsQueueManager.php',
-        'DatalayerForWoocommerceFree\\JsScriptManager\\JsScriptInjector' => __DIR__ . '/../..' . '/src/JsScriptManager/JsScriptInjector.php',
-        'DatalayerForWoocommerceFree\\Notices' => __DIR__ . '/../..' . '/src/Notices.php',
-        'DatalayerForWoocommerceFree\\RegisterTagManager' => __DIR__ . '/../..' . '/src/RegisterTagManager.php',
-        'DatalayerForWoocommerceFree\\RenderCheckout' => __DIR__ . '/../..' . '/src/RenderCheckout.php',
-        'DatalayerForWoocommerceFree\\RenderDataLayerPro' => __DIR__ . '/../..' . '/src/RenderDataLayerPro.php',
-        'DatalayerForWoocommerceFree\\RenderProduct' => __DIR__ . '/../..' . '/src/RenderProduct.php',
-        'DatalayerForWoocommerceFree\\User\\User' => __DIR__ . '/../..' . '/src/User/User.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitb2278d98629c5d3498d64528ec5f980d::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitb2278d98629c5d3498d64528ec5f980d::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitb2278d98629c5d3498d64528ec5f980d::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitf8cb3009cb93e14b45c14e7c764286d1::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitf8cb3009cb93e14b45c14e7c764286d1::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitf8cb3009cb93e14b45c14e7c764286d1::$classMap;
 
         }, null, ClassLoader::class);
     }

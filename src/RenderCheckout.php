@@ -34,6 +34,9 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 			$transaction_total    = $order->get_total();
 			$transaction_tax      = $order->get_total_tax();
 			$transaction_shipping = $order->get_shipping_total();
+			$purchase_value       = DataLayer::get_purchase_value_without_tax()
+				? (float) $transaction_total - (float) $transaction_tax
+				: (float) $transaction_total;
 			$transaction_id       = $order->get_order_number();
 
 			$visitor_contact_info = array();
@@ -92,7 +95,7 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 							'actionField' => array(
 								'id'          => $transaction_id,
 								'affiliation' => 'Online Store',
-								'revenue'     => $transaction_total,
+								'revenue'     => $purchase_value,
 								'tax'         => $transaction_tax,
 								'shipping'    => $transaction_shipping,
 								'coupon'      => $coupon,
@@ -112,7 +115,7 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 						'currency'       => $currency_code,
 						'transaction_id' => $transaction_id,
 						'affiliation'    => 'Online Store',
-						'value'          => (float) $transaction_total,
+						'value'          => $purchase_value,
 						'tax'            => (float) $transaction_tax,
 						'shipping'       => (float) $transaction_shipping,
 						'discount'       => (float) $discount,
@@ -124,13 +127,44 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 				);
 			}
 
-			if ( $data_layer_ua ) {
-				JsScriptInjector::push_to_data_layer( $data_layer );
-			}
-			if ( $data_layer_ga4 ) {
-				JsScriptInjector::push_to_data_layer_sleep( $data_layer );
+			if ( self::check_purchase_only_once_field() ) {
+				$push_transaction_id = $order->get_meta( '_push_transaction_id_datalayer_for_woocommerce' );
+				if ( 'yes' !== $push_transaction_id ) {
+					$order->update_meta_data( '_push_transaction_id_datalayer_for_woocommerce', 'yes' );
+					$order->save_meta_data();
+					if ( $data_layer_ua ) {
+						JsScriptInjector::push_to_data_layer( $data_layer );
+					}
+					if ( $data_layer_ga4 ) {
+						JsScriptInjector::push_to_data_layer_sleep( $data_layer );
+					}
+				}
+			} else {
+				if ( $data_layer_ua ) {
+					JsScriptInjector::push_to_data_layer( $data_layer );
+				}
+				if ( $data_layer_ga4 ) {
+					JsScriptInjector::push_to_data_layer_sleep( $data_layer );
+				}
 			}
 
+		}
+
+		/**
+		 * Check_purchase_only_once_field
+		 *
+		 * @name 'check_purchase_only_once_field'
+		 */
+		public static function check_purchase_only_once_field(): int {
+			$options                    = get_option( 'options_tracking_option_free' );
+			$checked_purchase_only_once = 0;
+			if ( isset( $options['data_layer_google_tag_manager_purchase_only_once'] ) ) {
+				if ( $options['data_layer_google_tag_manager_purchase_only_once'] ) {
+					$checked_purchase_only_once = 1;
+				}
+			}
+
+			return $checked_purchase_only_once;
 		}
 
 		/**
