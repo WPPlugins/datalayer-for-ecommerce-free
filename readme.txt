@@ -1,24 +1,24 @@
-=== Datalayer for WooCommerce FREE ===
+=== Datalayer for WooCommerce FREE – GA4, Facebook Pixel & Google Ads Tracking via GTM ===
 Contributors: arraycodes, heitor_tito, arrayevida
 Donate link: https://array.codes
-Tags: datalayer, gtm tag manager, analytics, ga4
+Tags: google analytics 4, facebook pixel, google ads, google tag manager, conversion tracking
 Requires at least: 5.2.0
-Tested up to: 7.0.3
-Stable tag: 5.5.0
+Tested up to: 7.1
+Stable tag: 5.5.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-The Data Layer is an object that makes available in real time the information that is executed by users while browsing the WooCommerce Store.
+Track WooCommerce product views and purchases in Google Analytics 4 — and use the same data to build your own Facebook Pixel or Google Ads tags in Google Tag Manager — with no coding required.
 
-With Datalayer for WooCommerce FREE enabled, you will have some actions available in an easily readable javascript object via Google Tag Manager or code and thus evaluate the following advanced eCommerce activities:
+Datalayer for WooCommerce FREE pushes a complete dataLayer into Google Tag Manager for every visitor action:
 
-1. Product Detail Impressions
-2. Related Products in Product Page
-3. Purchase
+1. Product Detail Impressions (`view_item`) — full product data (ID, price, currency), ready to power a custom Facebook Pixel or Google Ads tag too
+2. Related Products in Product Page (`view_item_list`)
+3. Purchase (`purchase`) — full order data (ID, value, currency, items), ready to power a custom Facebook Pixel or Google Ads tag too
 
-<b>Need all available events, all tags (Google Analytics 4, Google Ads, Meta Ads, Pinterest Ads, TikTok Ads, Microsoft Ads), all features and support for all tools?</b>
+<b>Want a ready-made GTM container for Google Ads, Meta Ads, Pinterest Ads, TikTok Ads and Microsoft Ads — plus all events (add_to_cart, begin_checkout, add_shipping_info and more), Consent Mode and Server-to-Server tracking?</b>
 Get the PRO version from the Official WooCommerce Store: <a href="https://woocommerce.com/products/datalayer-for-woocommerce/" target="_blank">Datalayer for WooCommerce PRO</a>
 
 <b>Discover our demo store:</b>
@@ -56,6 +56,9 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 4. Tags Google Analytics 4 imported
 
 == Changelog ==
+= 5.5.1 - 2026-09-09 =
+* Support: Support -> WP 7.1 WC 11.1.0
+
 = 5.5.0 - 2026-08-06 =
 * New: Option Trigger Purchase only once - prevents a duplicate purchase event when the customer refreshes the thank you page
 * New: Option Purchase value without tax

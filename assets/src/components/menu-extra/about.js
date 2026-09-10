@@ -11,6 +11,12 @@ const About = () => {
 				title={ __( 'About', 'datalayer-for-ecommerce-free' ) }
 			/>
 			<p>
+				= 5.5.1 - 2026-09-09 =
+				<br/>
+				* Support: Support -> WP 7.1 WC 11.1.0
+				<br/>
+				<br/>
+				<br/>
 				= 5.5.0 - 2026-08-06 =
 				<br/>
 				* New: Option Trigger Purchase only once - prevents a duplicate purchase event when the customer refreshes the thank you page
