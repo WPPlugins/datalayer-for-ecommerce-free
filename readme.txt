@@ -1,10 +1,10 @@
-=== Datalayer for WooCommerce FREE – GA4, Facebook Pixel & Google Ads Tracking via GTM ===
+=== ArrayCodes Datalayer for WooCommerce FREE ===
 Contributors: arraycodes, heitor_tito, arrayevida
 Donate link: https://array.codes
-Tags: google analytics 4, facebook pixel, google ads, google tag manager, conversion tracking
-Requires at least: 5.2.0
+Tags: google analytics 4, ecommerce tracking, google ads, google tag manager, conversion tracking
+Requires at least: 5.2
 Tested up to: 7.1
-Stable tag: 5.5.1
+Stable tag: 5.5.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -56,6 +56,11 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 4. Tags Google Analytics 4 imported
 
 == Changelog ==
+= 5.5.2 - 2026-09-11 =
+* Update: Plugin display name updated to comply with WordPress.org directory naming guidelines
+* Fix: "Requires at least" now declares only the major WordPress version
+* Fix: Added sanitize_callback to the settings registered via register_setting()
+
 = 5.5.1 - 2026-09-09 =
 * Support: Support -> WP 7.1 WC 11.1.0
 

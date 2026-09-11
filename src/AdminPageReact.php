@@ -117,7 +117,8 @@ if ( ! class_exists( 'AdminPageReact' ) ) :
 				'options_datalayer-for-ecommerce-free',
 				'options_tracking_option_free',
 				array(
-					'type' => 'object',
+					'type'              => 'object',
+					'sanitize_callback' => array( $this, 'sanitize_tracking_option_free' ),
 					'show_in_rest' => array(
 						'schema' => array(
 							'type'       => 'object',
@@ -158,6 +159,26 @@ if ( ! class_exists( 'AdminPageReact' ) ) :
 				)
 			);
 
+		}
+
+		/**
+		 * Sanitize the tracking options array before it is saved.
+		 *
+		 * @param mixed $value Raw value submitted for the option.
+		 * @return array Sanitized option array.
+		 */
+		public function sanitize_tracking_option_free( $value ) {
+			$value = is_array( $value ) ? $value : array();
+
+			return array(
+				'tracking_google_tag_manager' => isset( $value['tracking_google_tag_manager'] ) ? sanitize_text_field( $value['tracking_google_tag_manager'] ) : '',
+				'data_layer_google_tag_manager_enhanced_ecommerce' => ! empty( $value['data_layer_google_tag_manager_enhanced_ecommerce'] ),
+				'data_layer_google_tag_manager_ecommerce_ga4' => ! empty( $value['data_layer_google_tag_manager_ecommerce_ga4'] ),
+				'data_layer_google_tag_manager_show_user_info' => ! empty( $value['data_layer_google_tag_manager_show_user_info'] ),
+				'data_layer_google_tag_manager_related_product_show' => ! empty( $value['data_layer_google_tag_manager_related_product_show'] ),
+				'data_layer_google_tag_manager_purchase_only_once' => ! empty( $value['data_layer_google_tag_manager_purchase_only_once'] ),
+				'data_layer_google_tag_manager_purchase_value_without_tax' => ! empty( $value['data_layer_google_tag_manager_purchase_value_without_tax'] ),
+			);
 		}
 
 		/**

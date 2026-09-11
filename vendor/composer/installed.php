@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'heitor/datalayer-for-ecommerce-free',
-        'pretty_version' => 'v5.5.1',
-        'version' => '5.5.1.0',
-        'reference' => 'a1564c0012b2516c40f4452d3dba0846ff6bf5bb',
+        'pretty_version' => 'v5.5.2',
+        'version' => '5.5.2.0',
+        'reference' => 'cd2c7b29deea34217fa75494e144a0668d27fa0b',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'heitor/datalayer-for-ecommerce-free' => array(
-            'pretty_version' => 'v5.5.1',
-            'version' => '5.5.1.0',
-            'reference' => 'a1564c0012b2516c40f4452d3dba0846ff6bf5bb',
+            'pretty_version' => 'v5.5.2',
+            'version' => '5.5.2.0',
+            'reference' => 'cd2c7b29deea34217fa75494e144a0668d27fa0b',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
