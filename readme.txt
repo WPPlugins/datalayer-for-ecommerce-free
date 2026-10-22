@@ -4,7 +4,7 @@ Donate link: https://array.codes
 Tags: google analytics 4, ecommerce tracking, google ads, google tag manager, conversion tracking
 Requires at least: 5.2
 Tested up to: 7.1
-Stable tag: 5.5.2
+Stable tag: 6.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -56,6 +56,13 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 4. Tags Google Analytics 4 imported
 
 == Changelog ==
+= 6.0.0 - 2026-10-22 =
+* Update: The purchase event now reports the order's own currency instead of the store's base currency, fixing multi-currency stores
+* Update: Customer phone number is now formatted as a full international number (E.164), using the billing country of the order
+* Fix: Purchase event firing when the thank-you page is loaded inside an iframe
+* Fix: Phone number wrongly formatted when typed with a leading +, 00, (0) or a trunk zero
+* Support: Support -> WP 7.1 WC 11.1.2
+
 = 5.5.2 - 2026-09-11 =
 * Update: Plugin display name updated to comply with WordPress.org directory naming guidelines
 * Fix: "Requires at least" now declares only the major WordPress version

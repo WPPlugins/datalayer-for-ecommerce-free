@@ -11,6 +11,30 @@ const About = () => {
 				title={ __( 'About', 'datalayer-for-ecommerce-free' ) }
 			/>
 			<p>
+				= 6.0.0 - 2026-10-22 =
+				<br/>
+				* Update: The purchase event now reports the order's own currency instead of the store's base currency, fixing multi-currency stores
+				<br/>
+				* Update: Customer phone number is now formatted as a full international number (E.164), using the billing country of the order
+				<br/>
+				* Fix: Purchase event firing when the thank-you page is loaded inside an iframe
+				<br/>
+				* Fix: Phone number wrongly formatted when typed with a leading +, 00, (0) or a trunk zero
+				<br/>
+				* Support: Support -> WP 7.1 WC 11.1.2
+				<br/>
+				<br/>
+				<br/>
+				= 5.5.2 - 2026-09-11 =
+				<br/>
+				* Update: Plugin display name updated to comply with WordPress.org directory naming guidelines
+				<br/>
+				* Fix: "Requires at least" now declares only the major WordPress version
+				<br/>
+				* Fix: Added sanitize_callback to the settings registered via register_setting()
+				<br/>
+				<br/>
+				<br/>
 				= 5.5.1 - 2026-09-09 =
 				<br/>
 				* Support: Support -> WP 7.1 WC 11.1.0

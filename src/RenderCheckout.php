@@ -29,9 +29,13 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 		 * @name 'measuring_checkout_purchase_data_layer'
 		 */
 		public static function measuring_checkout_purchase_data_layer( $order_id ) {
+			if ( isset( $_SERVER['HTTP_SEC_FETCH_DEST'] ) && 'iframe' === $_SERVER['HTTP_SEC_FETCH_DEST'] ) {
+				return;
+			}
+
 			$order = wc_get_order( $order_id );
 
-			$transaction_total    = $order->get_total();
+			$transaction_total   = $order->get_total();
 			$transaction_tax      = $order->get_total_tax();
 			$transaction_shipping = $order->get_shipping_total();
 			$purchase_value       = DataLayer::get_purchase_value_without_tax()
@@ -45,7 +49,7 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 
 			if ( $show_user_info ) {
 				$email        = $order->get_billing_email();
-				$phone_number = $usr->getPhoneNumberE164( $order->get_billing_phone() );
+				$phone_number = $usr->getPhoneNumberE164( $order->get_billing_phone(), $order->get_billing_country() );
 				$first_name   = $order->get_billing_first_name();
 				$last_name    = $order->get_billing_last_name();
 				$street       = $order->get_billing_address_1();
@@ -82,8 +86,8 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 			$event_id       = DataLayer::generate_event_id_datalayer();
 			$data_layer_ua  = DataLayer::is_data_layer_ua();
 			$data_layer_ga4 = DataLayer::is_data_layer_ga4();
-			$currency_code  = get_woocommerce_currency();
-			$discount     = $order->get_discount_total();
+			$currency_code  = $order->get_currency();
+			$discount     =$order->get_discount_total();
 			$items = self::prepare_order_items( $order, $data_layer_ua, $data_layer_ga4);
 
 			if ( $data_layer_ua ) {

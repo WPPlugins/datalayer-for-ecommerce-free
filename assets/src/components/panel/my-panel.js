@@ -38,7 +38,7 @@ const MyPanel = ( { onNavItemChange, activeNavItem } ) => {
 								{
 									item: 'item-2',
 									title: __(
-										'Tags Synchronization',
+										'GTM Container',
 										'datalayer-for-ecommerce-free'
 									),
 								},

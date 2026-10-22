@@ -50,17 +50,42 @@ if ( ! class_exists( 'User' ) ) :
 		/**
 		 * GetPhoneNumberE164.
 		 *
-		 * @param string $phone_number
+		 * @param string $phone_number Raw phone as typed by the customer.
+		 * @param string $country      ISO country of the phone (billing). Falls back to the shipping country.
 		 */
-		public function getPhoneNumberE164( $phone_number ) {
-			$shipping_country = WC()->customer->get_shipping_country();
-			$country_code     = str_replace('+', '', WC()->countries->get_country_calling_code($shipping_country));
+		public function getPhoneNumberE164( $phone_number, $country = '' ) {
+			$phone_number = trim( preg_replace( '/\(0\)/', '', (string) $phone_number ) );
+			$digits       = preg_replace( '/\D/', '', $phone_number );
 
-			if (strpos($phone_number, $country_code) !== 0) {
-				$phone_number = $country_code . $phone_number;
+			if ( '' === $digits ) {
+				return '';
 			}
 
-			return preg_replace('/[+\s()-]/', '', $phone_number);
+			if ( 0 === strpos( $phone_number, '+' ) ) {
+				$phone_number = '+' . $digits;
+			} elseif ( 0 === strpos( $phone_number, '00' ) ) {
+				$phone_number = '+' . substr( $digits, 2 );
+			} else {
+				if ( '' === $country && WC()->customer ) {
+					$country = WC()->customer->get_shipping_country();
+				}
+
+				$country_code = '' === $country ? '' : str_replace( '+', '', WC()->countries->get_country_calling_code( $country ) );
+
+				if ( '' === $country_code ) {
+					return '';
+				}
+
+				$digits = preg_replace( '/^' . preg_quote( $country_code, '/' ) . '/', '', $digits );
+
+				if ( 'IT' !== $country ) {
+					$digits = preg_replace( '/^0/', '', $digits );
+				}
+
+				$phone_number = '+' . $country_code . $digits;
+			}
+
+			return preg_replace( '/(\+972)0/', '$1', $phone_number );
 		}
 	}
 endif;
