@@ -34,6 +34,7 @@ const PageFormEcommerceAdvanced = () => {
 		data_layer_google_tag_manager_purchase_only_once: false,
 		data_layer_google_tag_manager_show_user_info: false,
 		data_layer_google_tag_manager_purchase_value_without_tax: false,
+		data_layer_google_tag_manager_purchase_value_without_shipping: false,
 	} );
 
 	const handleChange = useCallback( ( newText, fieldKey ) => {
@@ -63,6 +64,8 @@ const PageFormEcommerceAdvanced = () => {
 						fields.data_layer_google_tag_manager_show_user_info,
 					data_layer_google_tag_manager_purchase_value_without_tax:
 						fields.data_layer_google_tag_manager_purchase_value_without_tax,
+					data_layer_google_tag_manager_purchase_value_without_shipping:
+						fields.data_layer_google_tag_manager_purchase_value_without_shipping,
 				},
 				fields
 			);
@@ -112,6 +115,31 @@ const PageFormEcommerceAdvanced = () => {
 		<>
 			{ __(
 				'When enabled, the purchase event value will exclude taxes',
+				'datalayer-for-ecommerce-free'
+			) }
+		</>
+	);
+
+	const dataLayerGoogleTagManagerPurchaseValueWithoutShippingHelpText = (
+		<>
+			{ __(
+				'When enabled, the purchase event value will exclude shipping. Shipping is still sent in its own parameter',
+				'datalayer-for-ecommerce-free'
+			) }
+		</>
+	);
+	const dataLayerGoogleTagManagerPurchaseDeferredHelpText = (
+		<>
+			{ __(
+				'Some checkouts (common on course or membership sites) redirect the customer away from the WooCommerce thank you page, so the purchase event is normally never sent. Enable this to capture it on the next page the customer visits instead.',
+				'datalayer-for-ecommerce-free'
+			) }
+		</>
+	);
+	const dataLayerGoogleTagManagerPersistGuestUserHelpText = (
+		<>
+			{ __(
+				'After a guest places an order, the billing email, phone, name, city, state, postcode and country are kept for 30 days in the dlwc_guest_user cookie and sent in the dataLayer user object on later visits, the same way as for logged-in customers. Not stored when ad_user_data consent is denied. Requires Show user info. Declare this cookie in your privacy policy.',
 				'datalayer-for-ecommerce-free'
 			) }
 		</>
@@ -189,6 +217,25 @@ const PageFormEcommerceAdvanced = () => {
 							dataLayerGoogleTagManagerPurchaseValueWithoutTaxHelpText
 						}
 					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'Purchase value without shipping',
+							'datalayer-for-ecommerce-free'
+						) }
+						checked={
+							fields.data_layer_google_tag_manager_purchase_value_without_shipping
+						}
+						onChange={ ( newValue ) =>
+							handleChange(
+								newValue,
+								'data_layer_google_tag_manager_purchase_value_without_shipping'
+							)
+						}
+						help={
+							dataLayerGoogleTagManagerPurchaseValueWithoutShippingHelpText
+						}
+					/>
 					<div className="form-buttons">
 						<Button
 							onClick={ handleSave }
@@ -215,6 +262,32 @@ const PageFormEcommerceAdvanced = () => {
 							</ExternalLink>
 						</span>
 
+						<ToggleControl
+							__nextHasNoMarginBottom
+							disabled
+							label={ __(
+								'Remember guest customers',
+								'datalayer-for-ecommerce-free'
+							) }
+							checked={ false }
+							onChange={ () => {} }
+							help={
+								dataLayerGoogleTagManagerPersistGuestUserHelpText
+							}
+						/>
+						<ToggleControl
+							__nextHasNoMarginBottom
+							disabled
+							label={ __(
+								'Recover purchases when the thank you page is skipped',
+								'datalayer-for-ecommerce-free'
+							) }
+							checked={ false }
+							onChange={ () => {} }
+							help={
+								dataLayerGoogleTagManagerPurchaseDeferredHelpText
+							}
+						/>
 						<ToggleControl
 							__nextHasNoMarginBottom
 							disabled

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from '@wordpress/element';
 import { useDispatch, useSelect } from '@wordpress/data';
 import {
 	Button,
+	RadioControl,
 	TextControl,
 	Spinner,
 	ExternalLink,
@@ -216,6 +217,36 @@ const PageFormGtm = () => {
 							<ExternalLink href="https://woocommerce.com/products/datalayer-for-woocommerce/" className='link-premium-function'>
 								Unlock with Premium
 							</ExternalLink>
+							<RadioControl
+								className="datalayer-form-radio"
+								disabled
+								label={ __(
+									'GTM installation code',
+									'datalayer-for-ecommerce-free'
+								) }
+								selected="google-tag"
+								options={ [
+									{
+										label: __(
+											'Current GTM code',
+											'datalayer-for-ecommerce-free'
+										),
+										value: 'google-tag',
+									},
+									{
+										label: __(
+											'Classic GTM code',
+											'datalayer-for-ecommerce-free'
+										),
+										value: 'classic',
+									},
+								] }
+								onChange={ () => {} }
+								help={ __(
+									'The current code is what GTM shows today in Admin → Install Google Tag Manager: one <script>, no <noscript>. The classic code is the older one, with a <noscript> part after <body>. Both load the same container and track the same way.',
+									'datalayer-for-ecommerce-free'
+								) }
+							/>
 							<TextControl
 								__next40pxDefaultSize
 								__nextHasNoMarginBottom

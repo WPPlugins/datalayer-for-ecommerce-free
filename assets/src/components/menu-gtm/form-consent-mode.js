@@ -49,6 +49,9 @@ const PageFormConsentMode = () => {
 		data_layer_google_tag_manager_consent_mode_default_personalization_storage:
 			'',
 		data_layer_google_tag_manager_consent_mode_default_security_storage: '',
+		data_layer_google_tag_manager_consent_mode_regulated_regions_enabled: '',
+		data_layer_google_tag_manager_consent_mode_url_passthrough: '',
+		data_layer_google_tag_manager_consent_mode_ads_data_redaction: '',
 	} );
 
 	const handleChange = useCallback( ( newText, fieldKey ) => {
@@ -181,6 +184,42 @@ const PageFormConsentMode = () => {
 				'Enable to trigger security_storage consent to granted',
 				'datalayer-for-ecommerce-free'
 			) }
+		</>
+	);
+
+	const dataLayerGoogleConsentModeRegulatedRegions = (
+		<>
+			{ __(
+				'Enable to restrict the defaults above to visitors in regions that require consent (EU, UK, Brazil), resolved automatically by Google. Leave disabled to apply them to every visitor worldwide.',
+				'datalayer-for-ecommerce-free'
+			) }{ ' ' }
+			<ExternalLink href="https://developers.google.com/tag-platform/security/guides/consent?consentmode=advanced#region-specific-behavior">
+				{ __( 'Read more', 'datalayer-for-ecommerce-free' ) }
+			</ExternalLink>
+		</>
+	);
+
+	const dataLayerGoogleConsentModeUrlPassthrough = (
+		<>
+			{ __(
+				'Preserves Google Ads attribution (gclid/_gl) across pages via URL when ad_storage is denied, instead of relying on a cookie.',
+				'datalayer-for-ecommerce-free'
+			) }{ ' ' }
+			<ExternalLink href="https://developers.google.com/tag-platform/security/guides/consent?consentmode=advanced#passthroughs">
+				{ __( 'Read more', 'datalayer-for-ecommerce-free' ) }
+			</ExternalLink>
+		</>
+	);
+
+	const dataLayerGoogleConsentModeAdsDataRedaction = (
+		<>
+			{ __(
+				'Redacts ad click identifiers from requests sent to Google Ads when ad_storage is denied.',
+				'datalayer-for-ecommerce-free'
+			) }{ ' ' }
+			<ExternalLink href="https://developers.google.com/tag-platform/security/guides/consent?consentmode=advanced#redact_ads_data">
+				{ __( 'Read more', 'datalayer-for-ecommerce-free' ) }
+			</ExternalLink>
 		</>
 	);
 
@@ -373,6 +412,72 @@ const PageFormConsentMode = () => {
 									)
 								}
 								help={ dataLayerGoogleConsentModeSecurityStorage }
+							/>
+							<SectionHeader
+								title={ __(
+									'Regulated Regions',
+									'datalayer-for-ecommerce-free'
+								) }
+							/>
+							<ToggleControl
+								__nextHasNoMarginBottom
+								disabled
+								label={ __(
+									'Regulated Regions',
+									'datalayer-for-ecommerce-free'
+								) }
+								checked={
+									fields.data_layer_google_tag_manager_consent_mode_regulated_regions_enabled
+								}
+								onChange={ ( newValue ) =>
+									handleChange(
+										newValue,
+										'data_layer_google_tag_manager_consent_mode_regulated_regions_enabled'
+									)
+								}
+								help={ dataLayerGoogleConsentModeRegulatedRegions }
+							/>
+							<SectionHeader
+								title={ __(
+									'Additional Consent Signals',
+									'datalayer-for-ecommerce-free'
+								) }
+							/>
+							<ToggleControl
+								__nextHasNoMarginBottom
+								disabled
+								label={ __(
+									'URL Passthrough',
+									'datalayer-for-ecommerce-free'
+								) }
+								checked={
+									fields.data_layer_google_tag_manager_consent_mode_url_passthrough
+								}
+								onChange={ ( newValue ) =>
+									handleChange(
+										newValue,
+										'data_layer_google_tag_manager_consent_mode_url_passthrough'
+									)
+								}
+								help={ dataLayerGoogleConsentModeUrlPassthrough }
+							/>
+							<ToggleControl
+								__nextHasNoMarginBottom
+								disabled
+								label={ __(
+									'Ads Data Redaction',
+									'datalayer-for-ecommerce-free'
+								) }
+								checked={
+									fields.data_layer_google_tag_manager_consent_mode_ads_data_redaction
+								}
+								onChange={ ( newValue ) =>
+									handleChange(
+										newValue,
+										'data_layer_google_tag_manager_consent_mode_ads_data_redaction'
+									)
+								}
+								help={ dataLayerGoogleConsentModeAdsDataRedaction }
 							/>
 							<div className="form-buttons">
 								<Button

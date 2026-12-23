@@ -204,7 +204,15 @@ const HealthCheck = () => {
 
 	const tabTracking = (
 		<>
-			<div style={ { display: 'flex', alignItems: 'center', justifyContent: 'flex-end', margin: '16px 0 12px' } }>
+			<div style={ { display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '8px', margin: '16px 0 12px' } }>
+				<SelectControl
+					value=""
+					options={ [
+						{ label: __( 'All statuses', 'datalayer-for-ecommerce-free' ), value: '' },
+					] }
+					onChange={ () => {} }
+					__nextHasNoMarginBottom
+				/>
 				<SelectControl
 					value={ period }
 					options={ [

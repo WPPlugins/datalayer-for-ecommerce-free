@@ -44,7 +44,7 @@ if ( ! class_exists( 'User' ) ) :
 		 */
 		public function show_user_info() {
 			$options = get_option( 'options_tracking_option_free' );
-			return $options['data_layer_google_tag_manager_show_user_info'];
+			return ! empty( $options['data_layer_google_tag_manager_show_user_info'] );
 		}
 
 		/**

@@ -3,8 +3,8 @@ Contributors: arraycodes, heitor_tito, arrayevida
 Donate link: https://array.codes
 Tags: google analytics 4, ecommerce tracking, google ads, google tag manager, conversion tracking
 Requires at least: 5.2
-Tested up to: 7.1
-Stable tag: 6.0.0
+Tested up to: 7.2
+Stable tag: 6.1.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -56,6 +56,12 @@ Get the PRO version from the Official WooCommerce Store: <a href="https://woocom
 4. Tags Google Analytics 4 imported
 
 == Changelog ==
+= 6.1.0 - 2026-12-23 =
+* New: Option Purchase value without shipping (Ecommerce Advanced) - leave shipping out of the purchase value sent to GA4, as Google recommends
+* Update: The Premium preview screens now show the newest options of Datalayer for WooCommerce (Consent Mode regions, URL Passthrough and Ads Data Redaction, GTM installation code, Remember guest customers, Recover purchases, report data retention)
+* Fix: PHP warning (undefined array key) for the Show user info setting when it had never been saved
+* Support: Support -> WP 7.2 WC 11.3.2
+
 = 6.0.0 - 2026-10-22 =
 * Update: The purchase event now reports the order's own currency instead of the store's base currency, fixing multi-currency stores
 * Update: Customer phone number is now formatted as a full international number (E.164), using the billing country of the order

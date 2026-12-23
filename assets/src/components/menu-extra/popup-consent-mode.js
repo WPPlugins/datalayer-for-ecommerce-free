@@ -795,7 +795,7 @@ const PagePopupConsentMode = () => {
 										) }
 									</strong>{ ' ' }
 									_fbp, _fbc, _ttp, ttclid, _gcl_au,
-									_gcl_aw
+									_gcl_aw, _gcl_ag, _gcl_gb, dlwc_guest_user
 								</li>
 							</ul>
 						</div>

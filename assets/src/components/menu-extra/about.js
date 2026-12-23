@@ -11,6 +11,18 @@ const About = () => {
 				title={ __( 'About', 'datalayer-for-ecommerce-free' ) }
 			/>
 			<p>
+				= 6.1.0 - 2026-12-23 =
+				<br/>
+				* New: Option Purchase value without shipping (Ecommerce Advanced) - leave shipping out of the purchase value sent to GA4, as Google recommends
+				<br/>
+				* Update: The Premium preview screens now show the newest options of Datalayer for WooCommerce (Consent Mode regions, URL Passthrough and Ads Data Redaction, GTM installation code, Remember guest customers, Recover purchases, report data retention)
+				<br/>
+				* Fix: PHP warning (undefined array key) for the Show user info setting when it had never been saved
+				<br/>
+				* Support: Support -> WP 7.2 WC 11.3.2
+				<br/>
+				<br/>
+				<br/>
 				= 6.0.0 - 2026-10-22 =
 				<br/>
 				* Update: The purchase event now reports the order's own currency instead of the store's base currency, fixing multi-currency stores

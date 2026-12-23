@@ -3,9 +3,8 @@
  * Plugin Name: ArrayCodes Datalayer for WooCommerce FREE
  * Plugin URI: https://wordpress.org/plugins/datalayer-for-ecommerce-free/
  * Description: DataLayer is an object that makes available in real time the information that is executed by users while browsing the WooCommerce Store.
- * Version: 6.0.0
+ * Version: 6.1.0
  * Requires at least: 5.2
- * Tested up to: 7.1
  * Requires PHP: 7.4
  * Author: Array.codes
  * Author URI: https://array.codes/
@@ -15,7 +14,7 @@
  * Text Domain: datalayer-for-ecommerce-free
  * *
  * WC requires at least: 4.8.0
- * WC tested up to: 11.1.2
+ * WC tested up to: 11.3.2
  *
  * License: GNU General Public License v3.0
  * License URI: http://www.gnu.org/licenses/gpl-3.0.html

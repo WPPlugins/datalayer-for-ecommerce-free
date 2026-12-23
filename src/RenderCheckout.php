@@ -38,9 +38,7 @@ if ( ! class_exists( 'RenderCheckout' ) ) :
 			$transaction_total   = $order->get_total();
 			$transaction_tax      = $order->get_total_tax();
 			$transaction_shipping = $order->get_shipping_total();
-			$purchase_value       = DataLayer::get_purchase_value_without_tax()
-				? (float) $transaction_total - (float) $transaction_tax
-				: (float) $transaction_total;
+			$purchase_value       = DataLayer::get_purchase_value( $order );
 			$transaction_id       = $order->get_order_number();
 
 			$visitor_contact_info = array();

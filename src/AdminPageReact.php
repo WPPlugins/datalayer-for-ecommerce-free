@@ -130,6 +130,7 @@ if ( ! class_exists( 'AdminPageReact' ) ) :
 								'data_layer_google_tag_manager_related_product_show' => false,
 								'data_layer_google_tag_manager_purchase_only_once' => false,
 								'data_layer_google_tag_manager_purchase_value_without_tax' => false,
+								'data_layer_google_tag_manager_purchase_value_without_shipping' => false,
 							),
 							'properties' => array(
 								'tracking_google_tag_manager' => array(
@@ -151,6 +152,9 @@ if ( ! class_exists( 'AdminPageReact' ) ) :
 									'type' => 'boolean',
 								),
 								'data_layer_google_tag_manager_purchase_value_without_tax' => array(
+									'type' => 'boolean',
+								),
+								'data_layer_google_tag_manager_purchase_value_without_shipping' => array(
 									'type' => 'boolean',
 								),
 							),
@@ -178,6 +182,7 @@ if ( ! class_exists( 'AdminPageReact' ) ) :
 				'data_layer_google_tag_manager_related_product_show' => ! empty( $value['data_layer_google_tag_manager_related_product_show'] ),
 				'data_layer_google_tag_manager_purchase_only_once' => ! empty( $value['data_layer_google_tag_manager_purchase_only_once'] ),
 				'data_layer_google_tag_manager_purchase_value_without_tax' => ! empty( $value['data_layer_google_tag_manager_purchase_value_without_tax'] ),
+				'data_layer_google_tag_manager_purchase_value_without_shipping' => ! empty( $value['data_layer_google_tag_manager_purchase_value_without_shipping'] ),
 			);
 		}
 

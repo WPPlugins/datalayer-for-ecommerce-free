@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from '@wordpress/element';
 import { useDispatch, useSelect } from '@wordpress/data';
 import {
 	Button,
+	SelectControl,
 	ToggleControl,
 	TextControl,
 	Spinner,
@@ -13,8 +14,10 @@ import {
 } from '@wordpress/components';
 import { store as noticesStore } from '@wordpress/notices';
 import { SectionHeader } from '@woocommerce/components';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { store as coreDataStore } from '@wordpress/core-data';
+
+const EVENTS_RETENTION_DAYS = [ 30, 60, 90, 180, 365 ];
 
 const PageFormAiSettings = () => {
 	const { createSuccessNotice, createErrorNotice } =
@@ -145,6 +148,28 @@ const PageFormAiSettings = () => {
 							}
 							help={ __(
 								'Enable this option to save DataLayer events locally and generate reports directly on your website.',
+								'datalayer-for-ecommerce-free'
+							) }
+						/>
+						<SelectControl
+							__nextHasNoMarginBottom
+							disabled
+							label={ __(
+								'Keep report data for',
+								'datalayer-for-ecommerce-free'
+							) }
+							value="90"
+							options={ EVENTS_RETENTION_DAYS.map( ( days ) => ( {
+								label: sprintf(
+									/* translators: %d: number of days. */
+									__( '%d days', 'datalayer-for-ecommerce-free' ),
+									days
+								),
+								value: String( days ),
+							} ) ) }
+							onChange={ () => {} }
+							help={ __(
+								'Saved events and sessions older than this are deleted automatically once a week, so the reports data does not keep growing.',
 								'datalayer-for-ecommerce-free'
 							) }
 						/>

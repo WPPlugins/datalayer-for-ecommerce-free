@@ -92,13 +92,44 @@ if ( ! class_exists( 'DataLayer' ) ) :
 		 */
 		public static function get_purchase_value_without_tax(): bool {
 			$options = get_option( 'options_tracking_option_free' );
-			if ( isset( $options['data_layer_google_tag_manager_purchase_value_without_tax'] ) ) {
-				if ( $options['data_layer_google_tag_manager_purchase_value_without_tax'] ) {
-					return true;
-				}
-				return false;
+			return ! empty( $options['data_layer_google_tag_manager_purchase_value_without_tax'] );
+		}
+
+		/**
+		 * Whether the purchase value leaves out shipping ("Purchase value without shipping").
+		 *
+		 * @name 'get_purchase_value_without_shipping'
+		 */
+		public static function get_purchase_value_without_shipping(): bool {
+			$options = get_option( 'options_tracking_option_free' );
+			return ! empty( $options['data_layer_google_tag_manager_purchase_value_without_shipping'] );
+		}
+
+		/**
+		 * The purchase event value: the order total, without the taxes and/or the shipping when
+		 * those options are on. Fees stay in.
+		 *
+		 * @param \WC_Order $order Order.
+		 * @name 'get_purchase_value'
+		 */
+		public static function get_purchase_value( \WC_Order $order ): float {
+			$value = (float) $order->get_total();
+
+			$without_tax = self::get_purchase_value_without_tax();
+			if ( $without_tax ) {
+				$value -= (float) $order->get_total_tax();
 			}
-			return false;
+
+			if ( self::get_purchase_value_without_shipping() ) {
+				$value -= (float) $order->get_shipping_total();
+				// With the taxes still in the value, the shipping goes out with its own tax.
+				if ( ! $without_tax ) {
+					$value -= (float) $order->get_shipping_tax();
+				}
+			}
+
+			// Subtracting floats leaves noise like 189.07999999999998.
+			return round( $value, wc_get_price_decimals() );
 		}
 
 	}
